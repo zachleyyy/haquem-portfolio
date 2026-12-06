@@ -1,8 +1,8 @@
-import { Mesh, OrthographicCamera, PlaneGeometry, Scene, ShaderMaterial, Texture, WebGLRenderer } from 'three';
+import { createCharacter } from './character.js';
+import { createPerformance, loadTurntable } from './performance.js';
 
 const stage = document.querySelector('.portrait-stage');
 const figure = stage.querySelector('.portrait');
-const poster = figure.querySelector('.portrait-image');
 const button = stage.querySelector('#motion');
 const roles = [...stage.querySelectorAll('.role')];
 const clock = { seconds: 0, frame: 0, last: 0 };
@@ -80,91 +80,46 @@ button.addEventListener('click', () => {
   }
   refresh();
 });
-stage.addEventListener('pointermove', event => {
-  if(event.pointerType==='touch') return;
+window.addEventListener('pointermove', event => {
+  if(event.pointerType==='touch' || !onScreen) return;
   const rect=stage.getBoundingClientRect();
-  pointer.x=(event.clientX-rect.left)/rect.width*2-1;
-  pointer.y=1-(event.clientY-rect.top)/rect.height*2;
+  pointer.x=Math.max(-1,Math.min(1,(event.clientX-rect.left)/rect.width*2-1));
+  pointer.y=Math.max(-1,Math.min(1,1-(event.clientY-rect.top)/rect.height*2));
 });
-stage.addEventListener('pointerleave',()=>{pointer.x=0;pointer.y=0;});
+window.addEventListener('pointerout',e=>{if(!e.relatedTarget){pointer.x=0;pointer.y=0;}});
 new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;refresh();}).observe(stage);
 document.addEventListener('visibilitychange',refresh);
 nameLines.forEach(line=>animateLine(line));
 animateLine(roles[0]);
 refresh();
 
-// The head has a curved depth mesh; the shoulders stay anchored as it turns.
-async function preparePortrait() {
-  await poster.decode();
-  const canvas=figure.querySelector('canvas');
-  const renderer=new WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
-  const scene=new Scene();
-  const camera=new OrthographicCamera(-1,1,1,-1,.1,12);
-  camera.position.z=4;
-  const portrait=new Texture(poster);
-  portrait.needsUpdate=true;
-  const uniforms={
-    portrait:{value:portrait}, eyelids:{value:portrait}, blink:{value:0},
-    yaw:{value:0}, pitch:{value:0}, roll:{value:0}, breath:{value:0}
-  };
-  const material=new ShaderMaterial({
-    transparent:true, uniforms,
-    vertexShader:`
-      varying vec2 imageUV;
-      uniform float yaw,pitch,roll,breath;
-      void main() {
-        imageUV=uv;
-        vec3 p=position;
-        float head=smoothstep(-.67,-.26,p.y);
-        vec2 dome=(p.xy-vec2(-.015,.23))/vec2(.67,.85);
-        float depth=.52*sqrt(max(0.,1.-dot(dome,dome)));
-        vec2 nose=(p.xy-vec2(-.024,.021))/vec2(.14,.16);
-        depth+=.14*exp(-dot(nose,nose));
-        float yrot=yaw*head, xrot=pitch*head, zrot=roll*head;
-        vec3 r=vec3(p.x,p.y+.47,depth);
-        r.xz=mat2(cos(yrot),-sin(yrot),sin(yrot),cos(yrot))*r.xz;
-        r.yz=mat2(cos(xrot),-sin(xrot),sin(xrot),cos(xrot))*r.yz;
-        r.xy=mat2(cos(zrot),sin(zrot),-sin(zrot),cos(zrot))*r.xy;
-        r.y-=.47;
-        r.y+=breath*smoothstep(-1.,-.3,p.y);
-        gl_Position=projectionMatrix*modelViewMatrix*vec4(r,1.);
-      }`,
-    fragmentShader:`
-      varying vec2 imageUV;
-      uniform sampler2D portrait,eyelids;
-      uniform float blink;
-      void main(){
-        vec4 base=texture2D(portrait,imageUV);
-        vec4 lid=texture2D(eyelids,imageUV);
-        gl_FragColor=vec4(mix(base.rgb,lid.rgb,lid.a*blink),base.a);
-      }`
-  });
-  scene.add(new Mesh(new PlaneGeometry(2,2,100,100),material));
-  let x=0,y=0,hasLids=false;
-  const lids = new Image();
-  lids.onload=()=>{const tex=new Texture(lids);tex.needsUpdate=true;uniforms.eyelids.value=tex;hasLids=true;};
-  lids.src='assets/haquem-studio-blink.webp';
-  renderPortrait=t=>{
-    x+=(pointer.x-x)*.075;y+=(pointer.y-y)*.075;
-    uniforms.yaw.value=Math.sin(t*.78)*.11+x*.24;
-    uniforms.pitch.value=Math.sin(t*.92+.4)*.042+y*.095;
-    uniforms.roll.value=Math.sin(t*.7)*.023+x*.013;
-    uniforms.breath.value=.012*Math.sin(t*1.5);
-    const nearBlink=Math.abs((t%4.65)-3.4);
-    uniforms.blink.value=hasLids ? 1-Math.min(1,Math.max(0,(nearBlink-.035)/.095)) : 0;
-    renderer.render(scene,camera);
-  };
-  function resize() {
-    renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+const canvas=figure.querySelector('canvas');
+const poseAt=createPerformance();
+async function showTurntable(){
+  renderPortrait=undefined;
+  figure.classList.remove('ready');
+  const flat=canvas.cloneNode(false);
+  canvas.replaceWith(flat);
+  try {
+    const draw=await loadTurntable(flat);
+    renderPortrait=t=>draw(poseAt(t,pointer));
+    renderPortrait(clock.seconds);
+    figure.classList.add('ready');
+  } catch { /* Keep the accessible portrait poster if neither renderer is available. */ }
+}
+try {
+  const character=createCharacter(canvas);
+  renderPortrait=t=>character.render(poseAt(t,pointer));
+  function resize(){
+    character.resize();
     renderPortrait?.(clock.seconds);
   }
-  new ResizeObserver(resize).observe(figure);
-  canvas.addEventListener('webglcontextlost',()=>{
-    renderPortrait=undefined;
-    figure.classList.remove('ready');
-  });
   resize();
+  const observer=new ResizeObserver(resize);observer.observe(figure);
   figure.classList.add('ready');
+  canvas.addEventListener('webglcontextlost',()=>{
+    observer.disconnect();showTurntable();
+  });
+} catch {
+  showTurntable();
 }
-preparePortrait().catch(()=>figure.classList.remove('ready'));
