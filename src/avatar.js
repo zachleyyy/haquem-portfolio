@@ -117,9 +117,9 @@ async function preparePortrait() {
         imageUV=uv;
         vec3 p=position;
         float head=smoothstep(-.67,-.26,p.y);
-        vec2 dome=(p.xy-vec2(.01,.27))/vec2(.52,.77);
+        vec2 dome=(p.xy-vec2(-.015,.23))/vec2(.67,.85);
         float depth=.52*sqrt(max(0.,1.-dot(dome,dome)));
-        vec2 nose=(p.xy-vec2(.01,.17))/vec2(.12,.15);
+        vec2 nose=(p.xy-vec2(-.024,.021))/vec2(.14,.16);
         depth+=.14*exp(-dot(nose,nose));
         float yrot=yaw*head, xrot=pitch*head, zrot=roll*head;
         vec3 r=vec3(p.x,p.y+.47,depth);
