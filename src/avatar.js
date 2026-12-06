@@ -6,6 +6,17 @@ const motion = document.querySelector('#motion');
 const wave = document.querySelector('#wave');
 const art = canvas.closest('figure');
 
+function showPoster() {
+  art.classList.remove('ready','still');
+  wave.hidden=true;
+  motion.hidden=false;
+  motion.textContent='Pause motion';
+  motion.onclick=()=>{
+    const paused=art.classList.toggle('still');
+    motion.textContent=paused?'Play motion':'Pause motion';
+  };
+}
+
 function start() {
   const renderer = new T.WebGLRenderer({canvas, antialias: true, alpha: true, powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -92,12 +103,13 @@ function start() {
   }
   // Embroidered three-bar mark, repeated on the pocket.
   for(let i=0;i<3;i++) box(cap,enamel,-.126+i*.106,.235+i*.036,.684-i*.008,.067,.12+i*.052,.034,.016).rotation.x=-.30;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let moving=!reduced.matches, visible=true, tick=0, last=0, raf=0, greet=-10, tx=0,ty=0;
+  let moving=true, visible=true, tick=0, last=0, raf=0, greet=-10, tx=0,ty=0;
   function render(now) {
     raf=0;
     if(moving && last) tick+=Math.min((now-last)/1000,.05);
     last=now;
+    // Greet on arrival and periodically thereafter. The button can start a fresh wave at any time.
+    if(tick-greet>=10) greet=tick;
     const greeting=Math.max(0,1-(tick-greet)/2.4);
     const blink=Math.max(.08,Math.min(1,Math.abs(tick%4.4-3.8)*10));
     eyes.forEach(e=>{e.scale.y=blink;});
@@ -126,11 +138,10 @@ function start() {
   art.addEventListener('pointerleave',()=>{tx=0;ty=0;});
   motion.onclick=()=>{moving=!moving;refresh();};
   wave.onclick=()=>{moving=true;greet=tick;refresh();};
-  reduced.addEventListener('change',()=>{moving=!reduced.matches;refresh();});
   new ResizeObserver(resize).observe(canvas);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh();}).observe(canvas);
   document.addEventListener('visibilitychange',refresh);
-  canvas.addEventListener('webglcontextlost',()=>{moving=false;cancelAnimationFrame(raf);art.classList.remove('ready');motion.hidden=true;wave.hidden=true;});
+  canvas.addEventListener('webglcontextlost',()=>{moving=false;cancelAnimationFrame(raf);showPoster();});
   resize();art.classList.add('ready');motion.hidden=false;wave.hidden=false;
 }
-try {start();} catch {art.classList.add('still');}
+try {start();} catch {showPoster();}

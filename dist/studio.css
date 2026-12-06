@@ -23,3 +23,7 @@ body{--ink:#101b1a;--paper:#f7f1df;--mint:#b6f0cb;--line:#354841}
 @media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
 .about-avatar{display:block;float:left;object-fit:cover;object-position:50% 12%;width:85px;height:85px;border:1px solid #547568;border-radius:50%;background:#2a443a;margin:0 16px 5px 0}.experience p{line-height:1.58}@media(prefers-reduced-motion:no-preference){.section .section-title,.lab .console{animation:section-enter linear both;animation-timeline:view();animation-range:entry 0% entry 65%}}@keyframes section-enter{from{opacity:.65;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+.art:not(.ready) .poster{animation:poster-idle 3.4s ease-in-out infinite alternate}
+.art.still .poster{animation-play-state:paused}
+@keyframes poster-idle{from{transform:translateY(0) rotate(-.65deg)}to{transform:translateY(-1.4%) rotate(.65deg)}}
+@media(prefers-reduced-motion:reduce){.art:not(.ready) .poster{animation-duration:3.4s!important;animation-iteration-count:infinite!important}}
