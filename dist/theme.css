@@ -1,0 +1,21 @@
+:root {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --surface: #131316;
+  --raised: #1d1c22;
+  --edge: #3e3b46;
+  --text: #f5f3f8;
+  --secondary: #c5c1cd;
+  --accent: #cc9cff;
+  --accent-bright: #e9d1ff;
+  --violet: #a568ff;
+  --on-accent: #1a1027;
+  --tint: #25202e;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("assets/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+::selection {background:#7543a0;color:#fff}

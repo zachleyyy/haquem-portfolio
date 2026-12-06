@@ -4229,9 +4229,9 @@ void main() {
         imageUV=uv;
         vec3 p=position;
         float head=smoothstep(-.67,-.26,p.y);
-        vec2 dome=(p.xy-vec2(.01,.17))/vec2(.58,.82);
+        vec2 dome=(p.xy-vec2(.01,.27))/vec2(.52,.77);
         float depth=.52*sqrt(max(0.,1.-dot(dome,dome)));
-        vec2 nose=(p.xy-vec2(.15,.035))/vec2(.14,.18);
+        vec2 nose=(p.xy-vec2(.01,.17))/vec2(.12,.15);
         depth+=.14*exp(-dot(nose,nose));
         float yrot=yaw*head, xrot=pitch*head, zrot=roll*head;
         vec3 r=vec3(p.x,p.y+.47,depth);
