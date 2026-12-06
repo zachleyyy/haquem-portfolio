@@ -1,0 +1,1 @@
+No license assigned. The site and case-study copy are AI-assisted portfolio material. Public resume publication and project rights require owner approval. Dependencies and third-party projects retain their own rights.
