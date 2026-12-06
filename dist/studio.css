@@ -1,0 +1,25 @@
+/* The little field robot is built from the same three-bar mark as its jacket. */
+body{--ink:#101b1a;--paper:#f7f1df;--mint:#b6f0cb;--line:#354841}
+.hero{grid-template-columns:.94fr 1.06fr;column-gap:3%;padding-top:22px}
+.hero-copy{animation:arrive .85s ease-out both}
+.hero h1{font-size:clamp(84px,8.9vw,138px)}
+.hero em{color:#b9ebd1}
+.art{height:clamp(355px,39vw,535px);isolation:isolate;background:radial-gradient(ellipse at 53% 60%,#385e50 0,#243d35 37%,transparent 70%);overflow:hidden}
+.art::before{content:"";position:absolute;z-index:-1;inset:4% 4% 8%;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 28px,#93debb15 29px,transparent 30px),repeating-linear-gradient(90deg,transparent 0 28px,#93debb15 29px,transparent 30px);mask-image:radial-gradient(ellipse,#000 15%,transparent 72%)}
+.art::after{content:"";position:absolute;z-index:-1;width:82%;height:46%;left:9%;top:29%;border:1px solid #b9f1c842;border-radius:50%;transform:rotate(-23deg);animation:orbit 9s ease-in-out infinite alternate}
+.art.still::after{animation-play-state:paused}
+#avatar,.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.art.ready .poster{visibility:hidden}
+.art figcaption{z-index:1;bottom:2px;left:0;right:0;justify-content:center;gap:8px}
+.art figcaption button{font:12px/1.4 var(--mono);border:1px solid #526d61;background:#142520;color:#d9ebde;border-radius:30px;text-decoration:none;padding:5px 12px}
+.primary,.project h3 a,.chat-launch{transition:transform .2s ease,background .2s ease,color .2s ease}
+.primary:hover{transform:translateY(-2px);background:#d5f6b8}
+.project{transition:background-color .25s ease}
+.project:hover{background-color:#213630}
+.project-label{color:#f0ae81}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbit{to{transform:rotate(-13deg)}}
+@media(max-width:740px){.hero{grid-template-columns:1fr}.art{height:clamp(290px,72vw,395px);margin:8px 0}.hero h1{font-size:clamp(64px,12vw,89px)}.hero h1 br{display:none}.hero em::before{content:" "}.hero-copy{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+.about-avatar{display:block;float:left;object-fit:cover;object-position:50% 12%;width:85px;height:85px;border:1px solid #547568;border-radius:50%;background:#2a443a;margin:0 16px 5px 0}.experience p{line-height:1.58}@media(prefers-reduced-motion:no-preference){.section .section-title,.lab .console{animation:section-enter linear both;animation-timeline:view();animation-range:entry 0% entry 65%}}@keyframes section-enter{from{opacity:.65;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}

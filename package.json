@@ -1,0 +1,11 @@
+{
+  "name": "haquem-portfolio",
+  "private": true,
+  "scripts": {
+    "build:avatar": "esbuild src/avatar.js --bundle --minify --legal-comments=eof --outfile=dist/avatar.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

@@ -1,0 +1,21 @@
+#project-chat,.chat-launch{box-sizing:border-box;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#eff5eb;z-index:9;position:fixed;right:max(15px,env(safe-area-inset-right));box-shadow:0 10px 42px #050e1066}
+.chat-launch{bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;background:#17352f;border:1px solid #a7d7bc;border-radius:30px;padding:10px 15px;cursor:pointer}
+.chat-launch:before{content:"";width:20px;height:15px;border:2px solid #b6f0cb;border-radius:6px;background:radial-gradient(circle at 30% 46%,#b6f0cb 1.7px,transparent 2px),radial-gradient(circle at 70% 46%,#b6f0cb 1.7px,transparent 2px)}
+#project-chat{bottom:73px;width:min(390px,calc(100vw - 30px));height:min(510px,calc(100dvh - 92px));background:#152521;border:1px solid #678777;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+#project-chat[hidden],#project-chat [hidden]{display:none!important}
+#project-chat header{position:static;display:flex;align-items:center;justify-content:space-between;background:#223d34;padding:14px 16px;border-bottom:1px solid #466455}
+#project-chat header strong,#project-chat header small{display:block;letter-spacing:normal;color:#edf6e8}
+#project-chat header small{font:12px/1.5 monospace;color:#b8d1c4}
+#project-chat button{font:inherit;cursor:pointer;color:inherit}
+#project-chat .chat-close{border:0;background:transparent;font-size:27px;padding:0 7px}
+.chat-scroll{padding:15px;flex:1;overflow:auto;overscroll-behavior:contain}
+.chat-log p{margin:0;color:inherit;font:inherit;white-space:pre-line}
+.from-guide,.from-user{margin-bottom:10px;border-radius:12px;padding:11px 13px}
+.from-guide{background:#213a32;margin-right:15px}.from-user{margin-left:32px;background:#ccdcb8;color:#10261c}
+.from-guide a{display:block;color:#c0f2cd;text-decoration:underline;margin-top:6px}
+#project-chat .prompts button{display:block;background:none;border:1px solid #759381;border-radius:20px;padding:5px 10px;margin:6px 0;color:#cbefd4;text-align:left}
+#project-chat form{display:flex;padding:10px;border-top:1px solid #426052;gap:7px;margin:0}
+#project-chat input{min-width:0;flex:1;color:#eff5eb;background:#0f201a;border:1px solid #648272;border-radius:9px;padding:9px;font:inherit}
+#project-chat form button{background:#c0f2cd;color:#183020;border:0;border-radius:9px;width:40px;font-size:22px}
+.chat-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body:has(.chat-launch) footer{padding-bottom:55px}
