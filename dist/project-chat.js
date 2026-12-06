@@ -51,6 +51,7 @@
 
   const launcher=document.createElement('button');
   launcher.type='button';launcher.className='chat-launch';launcher.textContent='Ask about my work';
+  launcher.setAttribute('aria-label','Ask about my work');
   launcher.setAttribute('aria-controls','project-chat');launcher.setAttribute('aria-expanded','false');
   const panel=document.createElement('section');panel.id='project-chat';panel.hidden=true;panel.setAttribute('aria-label','Project guide');
   panel.innerHTML='<header><div><strong>Project guide</strong><small>Haquem’s portfolio</small></div><button type="button" class="chat-close" aria-label="Close project guide">×</button></header><div class="chat-scroll"><div class="chat-log" role="log" aria-label="Conversation"></div><div class="prompts"></div></div><form><label class="chat-label" for="project-question">Your question</label><input id="project-question" placeholder="Ask about a project…" maxlength="400" autocomplete="off" required><button type="submit" aria-label="Send question">↑</button></form>';

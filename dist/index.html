@@ -6,16 +6,42 @@
   <meta name="description" content="Haquem Amaney’s data engineering portfolio. Explore Python and SQL pipelines, Power BI models and automation projects built in Ipoh, Malaysia.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Haquem Amaney · Data engineering portfolio</title>
-  <link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="portfolio.css">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="portfolio.css">
   <script src="portfolio.js" defer></script>
 <meta property="og:type" content="website"><meta property="og:title" content="Haquem Amaney | Data Engineering Portfolio"><meta property="og:description" content="Explore working Python and SQL examples, Power BI models, and Haquem Amaney’s public résumé."><meta property="og:url" content="https://haquemamaney.vercel.app/"><meta property="og:image" content="https://haquemamaney.vercel.app/assets/portfolio-preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="project-chat.css"><script src="project-chat.js" defer></script><script defer src="avatar.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="frame"><nav aria-label="Main"><a class="brand" href="#main"><span class="monogram">ha</span>Haquem Amaney</a><div class="links"><a href="#work">Work</a><a href="#lab">Data lab</a><a href="#about">About</a></div><a class="resume" href="assets/Haquem-Amaney-Resume.pdf" download>Résumé ↓</a></nav></header>
+<header class="masthead">
+  <nav aria-label="Main">
+    <a class="initials" href="#main" aria-label="Haquem Amaney, home">HA<span>.</span></a>
+    <a class="header-resume" href="assets/Haquem-Amaney-Resume.pdf" download>Download résumé</a>
+    <div class="nav-items"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  </nav>
+</header>
 <main id="main">
-<section class="hero frame" aria-label="Introduction"><div class="hero-copy"><p class="kicker"><i></i>Data engineering & analytics</p><h1>Haquem<br><em>Amaney.</em></h1><p class="intro">I build data pipelines, reporting models, and tools that make messy operational records easier to trust.</p><div class="actions"><a class="primary" href="#work">Explore my work ↓</a><a href="https://www.linkedin.com/in/haquemamaney/">LinkedIn ↗</a></div></div>
-<figure class="art" aria-label="A three-dimensional field robot wearing a terracotta cap and a data-chart patch"><img class="poster" src="assets/field-guide.webp" alt=""><canvas id="avatar" aria-hidden="true"></canvas><figcaption><button type="button" id="wave" hidden>Wave hello</button><button type="button" id="motion" hidden>Pause motion</button></figcaption></figure>
-<div class="meta"><span>Ipoh, Malaysia</span><span>Python &nbsp;/&nbsp; SQL &nbsp;/&nbsp; Power BI</span></div></section>
+<section class="portrait-stage" aria-label="Introduction">
+  <figure class="portrait" aria-label="An animated studio character in a silver baseball cap">
+    <img class="portrait-image" src="assets/haquem-studio-portrait.webp" fetchpriority="high" alt="">
+    <canvas id="avatar" aria-hidden="true"></canvas>
+  </figure>
+  <div class="name-block">
+    <p class="hello">Hello! I’m</p>
+    <h1 aria-label="Haquem Amaney"><span class="name-line" aria-hidden="true">Haquem</span><span class="name-line surname" aria-hidden="true">Amaney</span></h1>
+  </div>
+  <div class="practice">
+    <p class="hello">My work spans</p>
+    <p class="roles" aria-label="Data engineering, HR analytics and automation">
+      <span class="role" aria-hidden="true">Data engineering</span><span class="role" aria-hidden="true" hidden>HR analytics</span><span class="role" aria-hidden="true" hidden>Automation</span>
+    </p>
+    <p class="where"><img src="assets/icons/map-pin.svg" width="16" height="16" alt="">Ipoh, Malaysia</p>
+    <a class="view-work" href="#work">View my work <img src="assets/icons/arrow-down.svg" width="18" height="18" alt=""></a>
+  </div>
+  <div class="social-rail" aria-label="Professional profiles">
+    <a href="https://github.com/zachleyyy" aria-label="GitHub"><img src="assets/icons/github-logo.svg" width="29" height="29" alt=""></a>
+    <a href="https://www.linkedin.com/in/haquemamaney/" aria-label="LinkedIn"><img src="assets/icons/linkedin-logo.svg" width="29" height="29" alt=""></a>
+  </div>
+  <button id="motion" class="stage-motion" type="button" aria-label="Pause animations" title="Pause animations" hidden><img src="assets/icons/pause.svg" width="16" height="16" alt=""><span>Pause motion</span></button>
+</section>
 <section class="frame section" id="work"><div class="section-title"><h2>Selected work<span>.</span></h2><a href="https://github.com/zachleyyy">GitHub profile ↗</a></div>
 <div id="filters" class="controls" aria-label="Filter projects" hidden><button aria-pressed="true" data-filter="all">All projects</button><button aria-pressed="false" data-filter="pipeline">Data pipelines</button><button aria-pressed="false" data-filter="automation">Automation</button><button aria-pressed="false" data-filter="bi">Analytics</button><button aria-pressed="false" data-filter="app">Applications</button></div>
 <div class="projects">
@@ -28,6 +54,6 @@
 <section class="lab-region" id="lab"><div class="frame lab"><div><p class="kicker">Interactive demo</p><h2>Inside the<br>data lab<span>.</span></h2><p>Five rows arrive from one machine. A reading of 99 looks wrong, but throwing it away would hide a real exception. Inspect each decision from the measurement pipeline.</p><a href="assets/measurement-quality-pipeline-example.html">Open the full sample report ↗</a></div><div class="console"><div class="console-bar"><span class="lights" aria-hidden="true">● ● ●</span> measurement review</div><div class="console-body"><div class="controls" id="views" aria-label="Choose records to inspect" hidden><button data-view="input" aria-pressed="true">Input</button><button data-view="retained" aria-pressed="false">Retained</button><button data-view="review" aria-pressed="false">Review events</button></div><table><caption id="lab-caption" aria-live="polite">Input · 5 synthetic source rows</caption><thead><tr><th>Line</th><th>Value</th><th>Decision</th></tr></thead><tbody>
 <tr data-state="kept"><td>02</td><td>10</td><td>Retain</td></tr><tr data-state="duplicate"><td>03</td><td>10</td><td>Remove duplicate</td></tr><tr data-state="outlier"><td>04</td><td>99</td><td>Retain & flag</td></tr><tr data-state="missing"><td>05</td><td>—</td><td>Quarantine</td></tr><tr data-state="kept"><td>06</td><td>9</td><td>Retain</td></tr>
 </tbody></table></div></div></div></section>
-<section class="frame section" id="about"><div class="section-title"><h2>Experience<span>.</span></h2><a href="assets/Haquem-Amaney-Resume.pdf">Read my résumé ↗</a></div><div class="experience"><div><img src="assets/field-guide.webp" class="about-avatar" width="120" height="100" loading="lazy" alt=""><p>I work where databases meet day-to-day operations. I studied Intelligent Systems Engineering at UiTM and now work on analytics and process automation in Ipoh.</p></div><dl><dt>Mar 2026 – present</dt><dd><strong>HR Analyst</strong>Coherent Corp. · Analytics & process automation</dd><dt>Oct 2025 – Mar 2026</dt><dd><strong>Data Engineer</strong>Examedia Solutions</dd><dt>Mar – Jun 2024</dt><dd><strong>Data Analyst Intern</strong>Coherent Corp.</dd><dt>Sep 2021 – Feb 2022</dt><dd><strong>Web Developer Intern</strong>Azam Gemilang Group</dd></dl></div></section>
-</main><footer><div class="frame foot"><div><p class="kicker">Contact</p><h2>Get in touch<span>.</span></h2></div><div><a href="https://www.linkedin.com/in/haquemamaney/">LinkedIn ↗</a><a href="https://github.com/zachleyyy">GitHub ↗</a><a href="assets/Haquem-Amaney-Resume.pdf" download>Download public résumé ↓</a></div></div></footer>
+<section class="frame section" id="about"><div class="section-title"><h2>Experience<span>.</span></h2><a href="assets/Haquem-Amaney-Resume.pdf">Read my résumé ↗</a></div><div class="experience"><div><img src="assets/haquem-studio-portrait.webp" class="about-avatar" width="120" height="100" loading="lazy" alt=""><p>I work where databases meet day-to-day operations. I studied Intelligent Systems Engineering at UiTM and now work on analytics and process automation in Ipoh.</p></div><dl><dt>Mar 2026 – present</dt><dd><strong>HR Analyst</strong>Coherent Corp. · Analytics & process automation</dd><dt>Oct 2025 – Mar 2026</dt><dd><strong>Data Engineer</strong>Examedia Solutions</dd><dt>Mar – Jun 2024</dt><dd><strong>Data Analyst Intern</strong>Coherent Corp.</dd><dt>Sep 2021 – Feb 2022</dt><dd><strong>Web Developer Intern</strong>Azam Gemilang Group</dd></dl></div></section>
+</main><footer id="contact"><div class="frame foot"><div><p class="kicker">Contact</p><h2>Get in touch<span>.</span></h2></div><div><a href="https://www.linkedin.com/in/haquemamaney/">LinkedIn ↗</a><a href="https://github.com/zachleyyy">GitHub ↗</a><a href="assets/Haquem-Amaney-Resume.pdf" download>Download public résumé ↓</a></div></div></footer>
 </body></html>
