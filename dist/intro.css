@@ -4,6 +4,7 @@
   inset: 0;
   z-index: 100;
   overflow: hidden;
+  touch-action: pinch-zoom;
   isolation: isolate;
   background: radial-gradient(ellipse at center, #f5ebff, #e5d6f4 72%);
   color: #171219;
@@ -39,9 +40,10 @@
   font-size:clamp(16px,1.6vw,29px);line-height:1;text-transform:uppercase;font-weight:600;
 }
 .entry-percent {width:4.3ch;text-align:right;color:#c7b7d3;font-weight:450;font-variant-numeric:tabular-nums}
-@keyframes entry-scroll {from{transform:translate(-4%,-50%)}to{transform:translate(-54%,-50%)}}
+@keyframes entry-scroll {from{transform:translate(0,-50%)}to{transform:translate(calc(-100% / var(--copies,2)),-50%)}}
 @keyframes entry-signal {from{transform:scaleY(.32)}to{transform:scaleY(1)}}
+.motion-paused .entry-track,.motion-paused .entry-signal i {animation-play-state:paused}
 @media (prefers-reduced-motion: reduce) {
-  .entry-track,.entry-signal i {animation:none}
-  .entry-track {transform:translate(-4%,-50%)}
+  .entry-track {animation-duration:12s}
+  .entry-signal i {animation:none}
 }

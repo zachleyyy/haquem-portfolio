@@ -10,8 +10,7 @@ const roles = [...stage.querySelectorAll('.role')];
 const clock = { seconds: 0, frame: 0, last: 0 };
 let introVisible = Boolean(document.querySelector('.entry-screen:not([hidden])'));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let running = true;
-try { running = localStorage.getItem('portfolio-motion') !== 'paused'; } catch {}
+let running = !document.body.classList.contains('motion-paused');
 let wheel;
 function syncWheel() {
   wheel?.destroy();
@@ -81,6 +80,7 @@ button.hidden = false;
 function syncMotion() {
   stage.classList.toggle('is-paused', !running);
   document.body.classList.toggle('motion-paused', !running);
+  document.dispatchEvent(new Event('portfolio:motion-change'));
   syncWheel();
   const label = running ? 'Pause animations' : 'Play animations';
   button.setAttribute('aria-label',label);
@@ -115,20 +115,23 @@ function revealTitles() {
   animateLine(roles[roleIndex]);
   nextRole = clock.seconds + 3.8;
 }
-if (introVisible) {
-  document.addEventListener('portfolio:intro-end', () => {
-    introVisible = false;
-    revealTitles();
-    refresh();
-  }, {once:true});
-} else {
+document.addEventListener('portfolio:intro-start', () => {
+  introVisible = true;
+  refresh();
+  journey?.refresh();
+});
+document.addEventListener('portfolio:intro-end', () => {
+  introVisible = false;
   revealTitles();
-}
+  refresh();
+  journey?.refresh();
+});
+if (!introVisible) revealTitles();
 refresh();
 
 async function prepareCharacter(baked = false) {
   try {
-    journey = await startCharacterJourney(stage,figure,pointer,()=>running,baked ? createBakedScene : createDeskScene);
+    journey = await startCharacterJourney(stage,figure,pointer,()=>running && !introVisible,baked ? createBakedScene : createDeskScene);
     if (!baked) journey.canvas.addEventListener('webglcontextlost', () => {
       journey.stop();
       prepareCharacter(true);
@@ -138,4 +141,8 @@ async function prepareCharacter(baked = false) {
     // The in-page posters remain visible if neither renderer can start.
   }
 }
-prepareCharacter();
+if (introVisible) {
+  document.addEventListener('portfolio:intro-end', () => prepareCharacter(), {once:true});
+} else {
+  prepareCharacter();
+}

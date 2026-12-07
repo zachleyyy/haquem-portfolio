@@ -9,7 +9,8 @@
   function play() {
     if (closeIntro) return;
     screen.hidden = false;
-    const duration = reducedMotion.matches ? 950 : 2650;
+    document.dispatchEvent(new Event('portfolio:intro-start'));
+    const duration = reducedMotion.matches ? 2300 : 2650;
     const exit = screen.animate(
       reducedMotion.matches ? [{opacity:1},{opacity:0}] : [{transform:'translateY(0)'},{transform:'translateY(-101%)'}],
       {delay:duration, duration:reducedMotion.matches ? 120 : 480, easing:'cubic-bezier(.76,0,.24,1)', fill:'forwards'}
@@ -47,5 +48,5 @@
   skip.addEventListener('click',()=>closeIntro?.(true));
   replay.addEventListener('click',play);
   replay.hidden = false;
-  if (!location.hash || location.hash === '#top') play();
+  if (!document.body.classList.contains('motion-paused') && (!location.hash || location.hash === '#top')) play();
 })();
