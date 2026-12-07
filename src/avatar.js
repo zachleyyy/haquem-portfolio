@@ -1,3 +1,4 @@
+import { startCharacterJourney } from './journey.js';
 import { startWorkshop } from './workshop.js';
 import { createCharacter } from './character.js';
 import { createPerformance, loadTurntable } from './performance.js';
@@ -11,6 +12,7 @@ let introVisible = Boolean(document.querySelector('.entry-screen:not([hidden])')
 let running = true;
 let onScreen = true;
 let renderPortrait;
+let journey;
 let roleIndex = 0;
 let nextRole = 3.8;
 let nextNamePulse = 7;
@@ -81,6 +83,7 @@ button.addEventListener('click', () => {
       letter.getAnimations().forEach(animation => animation.finish()));
   }
   refresh();
+  journey?.refresh();
 });
 window.addEventListener('pointermove', event => {
   if(event.pointerType==='touch' || !onScreen) return;
@@ -121,7 +124,7 @@ async function showTurntable(){
     figure.classList.add('ready');
   } catch { /* Keep the accessible portrait poster if neither renderer is available. */ }
 }
-function prepareCharacter() {
+function prepareSeparateScenes() {
   try {
     const character=createCharacter(canvas);
     renderPortrait=t=>character.render(poseAt(t,pointer));
@@ -138,11 +141,27 @@ function prepareCharacter() {
   } catch {
     showTurntable();
   }
+  startWorkshop();
+}
+
+function prepareCharacter() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    prepareSeparateScenes();
+    return;
+  }
+  try {
+    journey=startCharacterJourney(stage,figure,pointer,()=>running);
+    journey.canvas.addEventListener('webglcontextlost',()=>{
+      journey.stop();
+      journey=undefined;
+      prepareSeparateScenes();
+    },{once:true});
+  } catch {
+    prepareSeparateScenes();
+  }
 }
 if (introVisible) {
   document.addEventListener("portfolio:intro-end", prepareCharacter, {once:true});
 } else {
   prepareCharacter();
 }
-
-startWorkshop();

@@ -95,9 +95,11 @@ function addSeatedBody(scene){
       const finger=oval(hand,skin,(i-1.5)*.065,-.015,.24,.037,.04,.124-(i===3?.027:0));
       return finger;
     });
-    return time=>{
+    return (time,typing=1)=>{
       const phase=time*8+side*1.7;
-      wrist.set(side*.38+.085*Math.sin(time*2.25+side),-1.44+.052*Math.sin(phase),1.39+.06*Math.sin(time*3.1+side));
+      wrist.set(lerp(side*.8,side*.38+.085*Math.sin(time*2.25+side),typing),
+        lerp(-2.27,-1.44+.052*Math.sin(phase),typing),
+        lerp(.46,1.39+.06*Math.sin(time*3.1+side),typing));
       bend();
       hand.position.copy(wrist);
       hand.rotation.y=-side*.14;
@@ -112,32 +114,56 @@ export function createDeskScene(canvas){
   const {renderer,scene}=createStudio(canvas);
   const camera=new OrthographicCamera(-3.85,3.85,3.85,-3.85,.1,35);
   const pose=createPortraitRig(scene,.77);
-  const hands=addSeatedBody(scene);
-  addDesk(scene);
+  const seated=new Group(),furniture=new Group();
+  scene.add(seated,furniture);
+  const hands=addSeatedBody(seated);
+  addDesk(furniture);
   // Flat contact shadow places the furniture on a shared floor without drawing a background plane.
   for(let i=0;i<7;i++){
     const shadow=add(scene,new CircleGeometry(1,40),new MeshBasicMaterial({color:0x08050b,transparent:true,opacity:.067,depthWrite:false}),[.12,-4.185+i*.001,1.15]);
     shadow.rotation.x=-Math.PI/2;
     shadow.scale.set(2.46-i*.175,1.94-i*.132,1);
   }
+  let aspect=1,bufferW,bufferH;
   return {
-    render(time,scroll){
-      const sweep=smoothstep(scroll,0,1);
-      camera.position.set(lerp(-8.2,-4.45,sweep),lerp(2.65,2.05,sweep),lerp(8.2,9.4,sweep));
-      camera.lookAt(.22,-1.17,1.03);
-      camera.zoom=lerp(.95,1.08,sweep);
+    render(time,scroll,arrival=1,portrait){
+      const orbit=smoothstep(scroll,0,1);
+      const travel=smoothstep(arrival,0,1);
+      const setup=smoothstep(arrival,.18,.86);
+      const halfHeight=lerp(1.98,3.85,travel);
+      camera.left=-halfHeight*aspect;
+      camera.right=halfHeight*aspect;
+      camera.top=halfHeight;
+      camera.bottom=-halfHeight;
+      camera.position.set(
+        lerp(0,lerp(-8.2,-4.45,orbit),travel),
+        lerp(.035,lerp(2.65,2.05,orbit),travel),
+        lerp(7,lerp(8.2,9.4,orbit),travel)
+      );
+      camera.lookAt(.22*travel,lerp(.015,-1.17,travel),1.03*travel);
+      camera.zoom=lerp(1,lerp(.95,1.08,orbit),travel);
       camera.updateProjectionMatrix();
-      const blink=Math.pow(Math.max(0,1-Math.abs(time%4.6-3.7)/.13),2);
-      pose({yaw:.14+.055*Math.sin(time*1.1),pitch:.18+.035*Math.sin(time*1.6),roll:.025*Math.sin(time),blink,
-        smile:.42+.17*Math.sin(time*.57),curious:0,surprise:0,gazeX:.33,gazeY:-.34});
-      hands.forEach(type=>type(time));
+
+      const atDesk={yaw:.14+.055*Math.sin(time*1.1),pitch:.18+.035*Math.sin(time*1.6),
+        roll:.025*Math.sin(time),blink:Math.pow(Math.max(0,1-Math.abs(time%4.6-3.7)/.13),2),
+        smile:.42+.17*Math.sin(time*.57),curious:0,surprise:0,gazeX:.33,gazeY:-.34};
+      if(portrait){
+        for(const key of Object.keys(atDesk))atDesk[key]=lerp(portrait[key],atDesk[key],travel);
+      }
+      pose(atDesk,lerp(1,.77,travel));
+      seated.visible=arrival>0;
+      furniture.visible=setup>0;
+      furniture.position.y=lerp(-3.2,0,setup);
+      hands.forEach(type=>type(time,setup));
       renderer.render(scene,camera);
     },
-    resize(){
-      const {clientWidth:width,clientHeight:height}=canvas;
-      renderer.setSize(width,height,false);
-      const horizontal=3.85*width/Math.max(1,height);
-      camera.left=-horizontal;camera.right=horizontal;camera.updateProjectionMatrix();
-    }
+    resize(width=canvas.clientWidth,height=canvas.clientHeight,pixelWidth=width,pixelHeight=height){
+      if(pixelWidth!==bufferW || pixelHeight!==bufferH){
+        renderer.setSize(pixelWidth,pixelHeight,false);
+        bufferW=pixelWidth;bufferH=pixelHeight;
+      }
+      aspect=width/Math.max(1,height);
+    },
+    dispose(){renderer.dispose();}
   };
 }

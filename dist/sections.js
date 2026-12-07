@@ -6,7 +6,7 @@ const nav = document.querySelector('.masthead');
 const page=document.documentElement;
 const timeline=document.querySelector('.timeline');
 const stops=[
-  ['.portrait-stage',[23,18,31]],['#about',[27,20,37]],['#skills',[51,26,66]],
+  ['.portrait-stage',[23,18,31]],['#skills',[51,26,66]],['#about',[27,20,37]],
   ['#work',[23,19,30]],['#lab',[36,23,49]],['#experience',[49,26,70]],
   ['#github',[25,22,35]],['#contact',[43,24,53]]
 ].map(([selector,color])=>({element:document.querySelector(selector),color}));
@@ -17,6 +17,8 @@ function updateScrollScene(){
   page.style.setProperty('--page-progress',max>0?clamp(window.scrollY/max):0);
   const focus=window.innerHeight*.47;
   const positions=stops.map(({element})=>element.getBoundingClientRect().top);
+  const heroBlend=clamp((positions[1]-focus)/Math.max(1,window.innerHeight*.55));
+  page.style.setProperty('--hero-glow',(.29*heroBlend).toFixed(3));
   const next=positions.findIndex(position=>position>focus);
   const right=next<0?positions.length-1:next;
   const left=Math.max(0,right-1);
@@ -97,3 +99,15 @@ const githubObserver = new IntersectionObserver(([entry])=>{
   loadRepositories();
 },{rootMargin:'260px'});
 githubObserver.observe(githubSection);
+
+const cursorLight=document.querySelector('.cursor-light');
+window.addEventListener('pointermove',event=>{
+  if(event.pointerType!=='mouse')return;
+  cursorLight.style.setProperty('--spot-x',event.clientX+'px');
+  cursorLight.style.setProperty('--spot-y',event.clientY+'px');
+  cursorLight.classList.add('is-visible');
+},{passive:true});
+function hideCursorLight(){cursorLight.classList.remove('is-visible');}
+window.addEventListener('pointerout',event=>{if(!event.relatedTarget)hideCursorLight();});
+window.addEventListener('blur',hideCursorLight);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideCursorLight();});

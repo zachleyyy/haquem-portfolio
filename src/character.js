@@ -257,7 +257,8 @@ export function createPortraitRig(parent,shoulderWidth=1){
     oval(ear,skin,[side*.045,-.008,.144],[.057,.104,.036]);
   }
   makeHair(head);const eyes=makeEyes(head),mouth=makeMouth(head);glasses(head);
-  return ({yaw,pitch,roll,blink,smile,curious,surprise,gazeX,gazeY})=>{
+  return ({yaw,pitch,roll,blink,smile,curious,surprise,gazeX,gazeY},width=shoulderWidth)=>{
+    body.scale.x=width;
     neck.rotation.set(pitch,yaw,roll,'YXZ');
     for(const eye of eyes)eye(blink,smile,curious,surprise,gazeX,gazeY);
     mouth(smile,surprise);

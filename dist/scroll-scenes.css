@@ -11,17 +11,14 @@
 .scroll-light {
   position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:
+    radial-gradient(ellipse at 51% 91%,rgb(116 65 153 / var(--hero-glow,.27)),transparent 53%),
     radial-gradient(ellipse at 22% 64%,rgb(var(--ambient-light,23 18 31) / .88), transparent 66%),
     radial-gradient(ellipse at 89% 11%,rgb(var(--ambient-light,23 18 31) / .45), transparent 57%),
     var(--canvas);
 }
 #top {isolation:isolate}
 #top .skill-region,#top .lab-region,#top .repo-region,#top .contact-footer {background:transparent;border-color:transparent}
-#top .portrait-stage {
-  background:
-    radial-gradient(ellipse at 51% 97%,#55366d 0%,#33263f 14%,transparent 47%),
-    radial-gradient(ellipse at 5% 0%,#242429 0%,transparent 39%);
-}
+#top .portrait-stage {background:transparent}
 .workshop-layout {display:grid;grid-template-columns:1.22fr .9fr;align-items:start;gap:clamp(28px,5.6vw,86px)}
 .workshop-visual {
   position:sticky;top:calc(var(--nav-height) + 20px);min-width:0;
@@ -59,4 +56,53 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .reading-progress span,.timeline::before {box-shadow:none}
+}
+
+.character-journey {
+  position:fixed;top:0;left:0;z-index:1;display:block;pointer-events:none;
+  mask-image:linear-gradient(#000 var(--journey-feather,100%),transparent 100%);
+  background:radial-gradient(ellipse 43% 35% at 53% 66%,rgb(154 81 228 / var(--desk-aura,0)),transparent);
+}
+.journey-active .portrait-stage {isolation:auto}
+.journey-active .portrait-image,.journey-active .workshop-stage img,.journey-active .workshop-stage::before {visibility:hidden}
+.journey-active .name-block,.journey-active .practice,.journey-active #skills .section-title,
+.journey-active .workshop-layout .skill-grid {position:relative;z-index:2}
+.journey-active .name-block,.journey-active .practice {position:absolute}
+.cursor-light {
+  position:fixed;inset:0;pointer-events:none;z-index:7;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle 260px at var(--spot-x,50%) var(--spot-y,50%),
+    #b372f02b, #8c4fc519 29%, #703bb30b 54%, transparent 100%);
+  transition:opacity .2s ease;
+}
+.cursor-light::after {
+  content:"";position:absolute;left:var(--spot-x,50%);top:var(--spot-y,50%);width:13px;height:13px;
+  transform:translate(-50%,-50%);border-radius:50%;background:#e2b8ff8c;
+  box-shadow:0 0 22px 7px #b97aff73;
+}
+.cursor-light.is-visible {opacity:1}
+@media (max-width:740px) {
+  .journey-active .name-block,.journey-active .practice {position:relative}
+  .masthead .nav-items {gap:clamp(5px,1.9vw,14px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .cursor-light {transition:none}
+}
+
+.hero-tools {display:contents}
+@media (max-width:740px) {
+  #top .portrait-stage {padding-bottom:32px}
+  .portrait-stage .practice {order:1;margin-top:18px}
+  .portrait-stage .portrait {order:3;margin-top:12px}
+  .hero-tools {
+    display:flex;position:relative;z-index:2;order:2;
+    justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;
+  }
+  .hero-tools .social-rail,.hero-tools .replay-intro,.hero-tools .stage-motion {
+    position:static;
+  }
+}
+@media (max-width:345px) {
+  .masthead .nav-items {font-size:8px;gap:4px}
+  .masthead nav {gap:5px}
+  .masthead .header-resume {padding-inline:5px}
 }
