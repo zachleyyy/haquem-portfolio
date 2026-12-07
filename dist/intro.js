@@ -10,10 +10,10 @@
     if (closeIntro) return;
     screen.hidden = false;
     document.dispatchEvent(new Event('portfolio:intro-start'));
-    const duration = reducedMotion.matches ? 2300 : 2650;
+    const duration = reducedMotion.matches ? 1700 : 1950;
     const exit = screen.animate(
       reducedMotion.matches ? [{opacity:1},{opacity:0}] : [{transform:'translateY(0)'},{transform:'translateY(-101%)'}],
-      {delay:duration, duration:reducedMotion.matches ? 120 : 480, easing:'cubic-bezier(.76,0,.24,1)', fill:'forwards'}
+      {delay:duration, duration:reducedMotion.matches ? 180 : 450, easing:'cubic-bezier(.76,0,.24,1)', fill:'forwards'}
     );
     const controller = new AbortController();
     const options = {signal:controller.signal};

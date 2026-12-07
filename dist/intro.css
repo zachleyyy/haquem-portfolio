@@ -30,6 +30,7 @@
   font-size:clamp(58px,6.1vw,144px);font-weight:700;letter-spacing:-.055em;line-height:1;
   white-space:nowrap;text-transform:uppercase;animation:entry-scroll 8s linear infinite;
 }
+.entry-track.scroll-lettering {animation:none;transform:translateY(-50%)}
 .entry-track span {flex:none;padding-right:.22em}
 .entry-pill {
   position:relative;display:flex;align-items:baseline;justify-content:center;gap:clamp(16px,2vw,34px);

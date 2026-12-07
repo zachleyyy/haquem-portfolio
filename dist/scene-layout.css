@@ -34,6 +34,12 @@
 .skill-region {position:relative;isolation:isolate}
 .workshop-ribbon {overflow:hidden;border-block:1px solid #b18ade36;background:#14101bbd;transform:skewY(-2deg);pointer-events:none}
 .workshop-ribbon>div {display:flex;width:max-content;animation:skills-flow 21s linear infinite}
+.workshop-ribbon>div.scroll-lettering {animation:none}
+.workshop-ribbon b {font-weight:inherit}
+.workshop-ribbon b:nth-of-type(even) {color:#bc90d8}
+@supports (-webkit-text-stroke:1px purple) {
+  .workshop-ribbon b:nth-of-type(even) {color:transparent;-webkit-text-stroke:1.4px #c79eed}
+}
 .workshop-ribbon span {display:block;white-space:pre;padding:.23em 0;font-size:clamp(31px,4.45vw,80px);line-height:1.1;text-transform:uppercase;font-weight:700;letter-spacing:-.035em;color:#e0cfef}
 .workshop-ribbon i {font:400 .40em/1 sans-serif;color:#bd7ef4;vertical-align:middle;margin:0 .9em}
 @keyframes skills-flow {to{transform:translateX(calc(-100% / var(--copies,2)))}}
@@ -99,6 +105,40 @@
   .career-summary {font-size:clamp(15px,1.23vw,21px)}
   #work {max-width:1350px}
   #work .project {min-height:33vh}
+}
+/* Let the next scene enter the hero's empty lower space as the head travels left. */
+@media (min-width:741px) {
+  #top .profile {position:relative;margin-top:-38svh;min-height:72svh;padding-block:2svh;pointer-events:none}
+  .profile-character {position:absolute;left:24%;top:50%;transform:translate(-50%,-50%)}
+  .profile-copy {grid-column:2;position:relative;z-index:2}
+  .workshop-visual h2 {left:clamp(52px,4.5vw,88px)}
+  .profile-copy a {pointer-events:auto}
+  .scene-copy-active:not(.motion-paused) .profile-copy {
+    opacity:var(--bio-entry,1);
+    translate:calc((1 - var(--bio-entry,1)) * 32px) calc((1 - var(--bio-entry,1)) * 22px);
+  }
+  .scene-copy-active:not(.motion-paused) .profile-links {
+    opacity:var(--facts-entry,1);
+    translate:0 calc((1 - var(--facts-entry,1)) * 26px);
+  }
+  .scene-copy-active:not(.motion-paused) .name-block,
+  .scene-copy-active:not(.motion-paused) .practice {opacity:var(--hero-ink,1)}
+  .scene-copy-active .hero-tools .replay-intro,.scene-copy-active .hero-tools .stage-motion {
+    opacity:var(--hero-ink,1);
+  }
+  .past-opening .replay-intro,.past-opening .stage-motion {visibility:hidden}
+  .motion-paused .profile-copy {visibility:var(--profile-visibility,visible)}
+  .profile-copy:focus-within,.profile-copy:focus-within .profile-links,
+  .practice:focus-within {opacity:1!important;translate:none!important}
+}
+.scene-copy-active:not(.motion-paused) .workshop-visual h2,
+.scene-copy-active:not(.motion-paused) .skill-grid article {
+  opacity:calc(.12 + .88 * var(--entry,1));
+  translate:0 calc((1 - var(--entry,1)) * var(--entry-distance,38px));
+}
+.scene-copy-active .skill-grid article:focus-within {opacity:1!important;translate:none!important}
+@media(prefers-reduced-motion:reduce) {
+  .scene-copy-active {--entry-distance:16px}
 }
 @media (min-width:741px) and (max-width:980px){
   .portrait-stage .name-block {left:6%}

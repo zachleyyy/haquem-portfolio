@@ -12,11 +12,36 @@ const stops=[
 ].map(([selector,color])=>({element:document.querySelector(selector),color}));
 const clamp=value=>Math.max(0,Math.min(1,value));
 
+const profileCopy=document.querySelector('.profile-copy');
+const workshopHeading=document.querySelector('#skills-heading');
+const cards=[...document.querySelectorAll('.workshop-layout .skill-grid article')];
+const workshop=document.querySelector('.workshop-layout');
+document.body.classList.add('scene-copy-active');
+
+function updateCopy(aboutTop, skillsTop){
+  const height=window.innerHeight;
+  // Untransformed layout anchors prevent feedback from the text's own translation.
+  const heroProgress=window.scrollY/height;
+  document.body.classList.toggle('past-opening',heroProgress>.35);
+  profileCopy.style.setProperty('--profile-visibility',heroProgress>.20?'visible':'hidden');
+  page.style.setProperty('--hero-ink',clamp(1-(heroProgress-.09)/.26));
+  const aboutProgress=(height*.63-aboutTop)/height;
+  profileCopy.style.setProperty('--bio-entry',clamp((aboutProgress-.08)/.34));
+  profileCopy.style.setProperty('--facts-entry',clamp((aboutProgress-.21)/.27));
+  workshopHeading.style.setProperty('--entry',clamp((height*.89-skillsTop)/(height*.42)));
+  const gridTop=workshop.querySelector('.skill-grid').getBoundingClientRect().top;
+  for(const card of cards){
+    const top=gridTop+card.offsetTop-cards[0].offsetTop;
+    card.style.setProperty('--entry',clamp((height*.94-top)/(height*.25)));
+  }
+}
+
 function updateScrollScene(){
   const max=page.scrollHeight-window.innerHeight;
   page.style.setProperty('--page-progress',max>0?clamp(window.scrollY/max):0);
   const focus=window.innerHeight*.47;
   const positions=stops.map(({element})=>element.getBoundingClientRect().top);
+  updateCopy(positions[1],positions[2]);
   const heroBlend=clamp((positions[1]-focus)/Math.max(1,window.innerHeight*.55));
   page.style.setProperty('--hero-glow',(.58*heroBlend).toFixed(3));
   const next=positions.findIndex(position=>position>focus);

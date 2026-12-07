@@ -43,11 +43,10 @@ export async function startCharacterJourney(hero,portrait,pointer,isRunning,crea
     const start=hero.getBoundingClientRect().top+viewportY+Math.min(hero.offsetHeight*.13,115);
     const profileStart=aboutBounds.top+viewportY;
     const arriveAbout=Math.max(start+1,profileStart-nav.offsetHeight-15);
-    const arriveDesk=viewportY+skillsBounds.top-innerHeight*.24;
-    const leaveAbout=Math.min(
-      aboutBounds.bottom+viewportY-innerHeight*.98,
-      arriveDesk-innerHeight*.19
-    );
+    const arriveDesk=viewportY+skillsBounds.top-innerHeight*.30;
+    const leaveAbout=Math.min(arriveDesk-innerHeight*.22, Math.max(
+      arriveAbout+innerHeight*.16, aboutBounds.bottom+viewportY-innerHeight*.98
+    ));
     const reading=smoothstep(viewportY,start,arriveAbout);
     const arrival=smoothstep(viewportY,leaveAbout,Math.max(leaveAbout+1,arriveDesk));
     const orbit=lerp(.21,.72,smoothstep(viewportY,arriveDesk,arriveDesk+Math.max(230,workshop.height*.68)));
