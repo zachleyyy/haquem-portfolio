@@ -6,9 +6,9 @@ const nav = document.querySelector('.masthead');
 const page=document.documentElement;
 const timeline=document.querySelector('.timeline');
 const stops=[
-  ['.portrait-stage',[23,18,31]],['#skills',[51,26,66]],['#about',[27,20,37]],
-  ['#work',[23,19,30]],['#lab',[36,23,49]],['#experience',[49,26,70]],
-  ['#github',[25,22,35]],['#contact',[43,24,53]]
+  ['.portrait-stage',[23,18,31]],['#about',[39,25,57]],['#skills',[40,25,68]],
+  ['#experience',[50,27,68]],['#work',[26,24,52]],['#lab',[34,22,57]],
+  ['#github',[23,20,36]],['#stack',[37,21,51]],['#contact',[43,24,53]]
 ].map(([selector,color])=>({element:document.querySelector(selector),color}));
 const clamp=value=>Math.max(0,Math.min(1,value));
 
