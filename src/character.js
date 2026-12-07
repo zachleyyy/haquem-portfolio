@@ -56,7 +56,11 @@ const face=[
   [-.12,.75,.67,.03],[.21,.805,.71,.015],[.52,.82,.735,0],[.94,.79,.72,-.025],
   [1.30,.66,.63,-.06],[1.57,.34,.39,-.07],[1.67,.015,.025,-.07]
 ];
-const torso=[[-2.36,1.92,.79,-.04],[-1.96,1.84,.75,-.04],[-1.55,1.63,.65,-.04],[-1.33,1.30,.55,-.05],[-1.14,.74,.43,-.06],[-.98,.39,.34,-.06]];
+const torso=[
+  [-2.46,.34,.19,-.055],[-2.35,.91,.49,-.05],[-2.19,1.06,.62,-.047],
+  [-1.93,1.14,.65,-.045],[-1.65,1.28,.62,-.04],[-1.47,1.43,.58,-.04],
+  [-1.35,1.27,.53,-.05],[-1.14,.74,.43,-.06],[-.98,.39,.34,-.06]
+];
 function gaussian(x,y,xc,yc,w,h){return Math.exp(-(((x-xc)/w)**2 + ((y-yc)/h)**2));}
 function sculpt(x,y){
   return .20*gaussian(x,y,0,.17,.105,.38)+.31*Math.exp(-Math.pow(Math.abs(x/.16),2.6)-Math.pow(Math.abs((y+.035)/.116),2.5))
@@ -242,7 +246,9 @@ export function createStudio(canvas){
   return {renderer,scene};
 }
 
-export function createPortraitRig(parent,shoulderWidth=1){
+export const portraitWidth=.81;
+
+export function createPortraitRig(parent,shoulderWidth=portraitWidth){
   const body=new Group();
   body.scale.x=shoulderWidth;
   parent.add(body);

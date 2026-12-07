@@ -2,7 +2,7 @@ import {
   BoxGeometry, CapsuleGeometry, CircleGeometry, Group, MathUtils, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, OrthographicCamera, Quaternion, SphereGeometry, Vector3
 } from 'three';
-import { createPortraitRig, createStudio } from './character.js';
+import { createPortraitRig, createStudio, portraitWidth } from './character.js';
 
 const {lerp,smoothstep} = MathUtils;
 const vec=(x,y,z)=>new Vector3(x,y,z);
@@ -72,23 +72,23 @@ function addDesk(scene){
   box(scene,graphite,-1.33,-1.53,2.04,.27,.18,.22);
   box(scene,softViolet,-1.33,-1.57,2.162,.22,.014,.012);
 }
-function addSeatedBody(scene){
-  oval(scene,graphite,0,-2.49,-.10,.88,.14,.89);
-  oval(scene,graphite,0,-1.65,-.70,.94,.97,.17);
-  box(scene,hardware,0,-3.25,-.18,.18,1.45,.18);
-  box(scene,hardware,0,-3.96,-.18,1.69,.13,.23);
-  box(scene,hardware,0,-3.94,-.18,.23,.13,1.61);
+function addSeatedBody(scene,chair){
+  oval(chair,graphite,0,-2.49,-.10,.75,.14,.80);
+  oval(chair,graphite,0,-1.65,-.70,.79,.94,.17);
+  box(chair,hardware,0,-3.25,-.18,.18,1.45,.18);
+  box(chair,hardware,0,-3.96,-.18,1.69,.13,.23);
+  box(chair,hardware,0,-3.94,-.18,.23,.13,1.61);
   for(const side of [-1,1]){
-    const hip=vec(side*.57,-2.32,-.19),knee=vec(side*.58,-2.57,1.12),ankle=vec(side*.58,-3.88,1.20);
-    limb(scene,suit,hip,knee,.73);
-    limb(scene,suit,knee,ankle,.64);
-    oval(scene,hardware,side*.58,-4.00,1.36,.37,.19,.53);
-    oval(scene,graphite,side*.58,-4.09,1.40,.374,.084,.55);
+    const hip=vec(side*.44,-2.30,-.19),knee=vec(side*.49,-2.57,1.12),ankle=vec(side*.49,-3.88,1.20);
+    limb(scene,suit,hip,knee,.56);
+    limb(scene,suit,knee,ankle,.49);
+    oval(scene,hardware,side*.49,-4.00,1.36,.32,.17,.49);
+    oval(scene,graphite,side*.49,-4.09,1.40,.325,.078,.51);
   }
   return [-1,1].map(side=>{
-    const shoulder=vec(side*.87,-1.43,.10), elbow=vec(side*.79,-1.80,.69), wrist=vec(side*.37,-1.45,1.40);
-    limb(scene,suit,shoulder,elbow,.56);
-    const bend=limb(scene,suit,elbow,wrist,.44);
+    const shoulder=vec(side*.81,-1.43,.10), elbow=vec(side*.72,-1.80,.69), wrist=vec(side*.37,-1.45,1.40);
+    limb(scene,suit,shoulder,elbow,.43);
+    const bend=limb(scene,suit,elbow,wrist,.34);
     const hand=new Group();scene.add(hand);
     oval(hand,skin,0,0,.115,.16,.083,.21);
     const fingers=Array.from({length:4},(_,i)=>{
@@ -97,7 +97,7 @@ function addSeatedBody(scene){
     });
     return (time,typing=1)=>{
       const phase=time*8+side*1.7;
-      wrist.set(lerp(side*.8,side*.38+.085*Math.sin(time*2.25+side),typing),
+      wrist.set(lerp(side*.65,side*.38+.085*Math.sin(time*2.25+side),typing),
         lerp(-2.27,-1.44+.052*Math.sin(phase),typing),
         lerp(.46,1.39+.06*Math.sin(time*3.1+side),typing));
       bend();
@@ -113,10 +113,12 @@ function addSeatedBody(scene){
 export function createDeskScene(canvas){
   const {renderer,scene}=createStudio(canvas);
   const camera=new OrthographicCamera(-3.85,3.85,3.85,-3.85,.1,35);
-  const pose=createPortraitRig(scene,.77);
+  const pose=createPortraitRig(scene,.76);
   const seated=new Group(),furniture=new Group();
   scene.add(seated,furniture);
-  const hands=addSeatedBody(seated);
+  const chair=new Group();
+  seated.add(chair);
+  const hands=addSeatedBody(seated,chair);
   addDesk(furniture);
   // Flat contact shadow places the furniture on a shared floor without drawing a background plane.
   for(let i=0;i<7;i++){
@@ -140,8 +142,8 @@ export function createDeskScene(canvas){
         lerp(.035,lerp(2.65,2.05,orbit),travel),
         lerp(7,lerp(8.2,9.4,orbit),travel)
       );
-      camera.lookAt(.22*travel,lerp(.015,-1.17,travel),1.03*travel);
-      camera.zoom=lerp(1,lerp(.95,1.08,orbit),travel);
+      camera.lookAt(.22*travel,lerp(.015,-1.31,travel),1.03*travel);
+      camera.zoom=lerp(1,lerp(.94,1.02,orbit),travel);
       camera.updateProjectionMatrix();
 
       const atDesk={yaw:.14+.055*Math.sin(time*1.1),pitch:.18+.035*Math.sin(time*1.6),
@@ -150,8 +152,9 @@ export function createDeskScene(canvas){
       if(portrait){
         for(const key of Object.keys(atDesk))atDesk[key]=lerp(portrait[key],atDesk[key],travel);
       }
-      pose(atDesk,lerp(1,.77,travel));
+      pose(atDesk,lerp(portraitWidth,.76,travel));
       seated.visible=arrival>0;
+      chair.position.y=lerp(-1.35,0,smoothstep(arrival,.10,.62));
       furniture.visible=setup>0;
       furniture.position.y=lerp(-3.2,0,setup);
       hands.forEach(type=>type(time,setup));

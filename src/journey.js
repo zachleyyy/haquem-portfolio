@@ -9,7 +9,6 @@ export function startCharacterJourney(hero,portrait,pointer,isRunning){
   const layout=desk.closest('.workshop-layout');
   const nav=document.querySelector('.masthead');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile=matchMedia('(max-width: 740px)');
   const canvas=document.createElement('canvas');
   canvas.className='character-journey';
   canvas.setAttribute('aria-hidden','true');
@@ -34,7 +33,9 @@ export function startCharacterJourney(hero,portrait,pointer,isRunning){
     const amount=clamp((viewportY-start)/(end-start),0,1);
     const travel=smoothstep(amount,0,1);
     const lateral=smoothstep(amount,.10,.92);
-    const startingTop=portraitBounds.top+Math.max(0,viewportY-start);
+    const pastStart=Math.max(0,viewportY-start);
+    const pinDistance=pastStart-65*(1-Math.exp(-pastStart/65));
+    const startingTop=portraitBounds.top+pinDistance;
     const destinationTop=amount===1?deskBounds.top:dock;
     const source={x:portraitBounds.left+portraitBounds.width/2,y:startingTop,w:portraitBounds.width,h:portraitBounds.height};
     const target={x:deskBounds.left+deskBounds.width/2,y:destinationTop,w:deskBounds.width,h:deskBounds.height};
@@ -69,8 +70,12 @@ export function startCharacterJourney(hero,portrait,pointer,isRunning){
       lastWidth=width;lastHeight=height;
     }
     canvas.style.transform='translate3d('+Math.round(box.x-width/2)+'px,'+Math.round(box.y)+'px,0)';
-    const feather=lerp(mobile.matches?86:100,100,arrival)-17*Math.sin(Math.PI*arrival);
-    canvas.style.setProperty('--journey-feather',feather+'%');
+    // Fade the lower edge before it rises into the viewport. Keep the desk legs
+    // and shoes fully readable once the camera has finished pulling back.
+    const entersViewport=1-smoothstep(box.y+height-innerHeight,0,height*.20);
+    const inTransit=1-smoothstep(arrival,.68,.97);
+    const blendDepth=height*lerp(.08,.24,entersViewport*inTransit);
+    canvas.style.setProperty('--journey-blend',Math.round(blendDepth)+'px');
     canvas.style.setProperty('--desk-aura',(.24*smoothstep(arrival,.17,.88)).toFixed(3));
     if(lastFrame!==undefined && isRunning())time+=Math.min(.05,(now-lastFrame)/1000);
     lastFrame=now;

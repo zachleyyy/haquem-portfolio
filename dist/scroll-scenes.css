@@ -60,7 +60,8 @@
 
 .character-journey {
   position:fixed;top:0;left:0;z-index:1;display:block;pointer-events:none;
-  mask-image:linear-gradient(#000 var(--journey-feather,100%),transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - var(--journey-blend,90px)),
+    #000b calc(100% - var(--journey-blend,90px) * .58),transparent calc(100% - 2px));
   background:radial-gradient(ellipse 43% 35% at 53% 66%,rgb(154 81 228 / var(--desk-aura,0)),transparent);
 }
 .journey-active .portrait-stage {isolation:auto}
