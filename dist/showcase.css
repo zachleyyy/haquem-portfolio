@@ -117,3 +117,12 @@
   .footer-main {grid-template-columns:1fr 1fr}
   .footer-links {grid-column:1/-1}
 }
+
+@media (min-width:1100px) {
+  .showcase {position:relative;padding-inline:58px}
+  .showcase-controls {justify-content:center}
+  .showcase-controls>button {position:absolute;top:47%;transform:translateY(-50%)}
+  .showcase-controls>button:first-child {left:9px}
+  .showcase-controls>button:last-child {right:9px}
+  #skills .frame {padding-block:clamp(82px,10vh,122px)}
+}

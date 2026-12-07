@@ -128,22 +128,22 @@ export function createDeskScene(canvas){
   }
   let aspect=1,bufferW,bufferH;
   return {
-    render(time,scroll,arrival=1,portrait){
+    render(time,scroll,arrival=1,portrait,aboutEmphasis=0){
       const orbit=smoothstep(scroll,0,1);
       const travel=smoothstep(arrival,0,1);
       const setup=smoothstep(arrival,.18,.86);
-      const halfHeight=lerp(1.98,3.85,travel);
+      const halfHeight=lerp(1.98,3.72,travel);
       camera.left=-halfHeight*aspect;
       camera.right=halfHeight*aspect;
       camera.top=halfHeight;
       camera.bottom=-halfHeight;
       camera.position.set(
-        lerp(0,lerp(-8.2,-4.45,orbit),travel),
-        lerp(.035,lerp(2.65,2.05,orbit),travel),
+        lerp(0,lerp(-6.8,-4.45,orbit),travel),
+        lerp(.035,lerp(2.65,2.05,orbit),travel)+aboutEmphasis*.26,
         lerp(7,lerp(8.2,9.4,orbit),travel)
       );
-      camera.lookAt(.22*travel,lerp(.015,-1.31,travel),1.03*travel);
-      camera.zoom=lerp(1,lerp(.94,1.02,orbit),travel);
+      camera.lookAt(.22*travel,lerp(.015,-1.31,travel)+aboutEmphasis*.26,1.03*travel);
+      camera.zoom=lerp(1,lerp(.94,1.02,orbit),travel)+aboutEmphasis*.12;
       camera.updateProjectionMatrix();
 
       const atDesk={yaw:.14+.055*Math.sin(time*1.1),pitch:.18+.035*Math.sin(time*1.6),
