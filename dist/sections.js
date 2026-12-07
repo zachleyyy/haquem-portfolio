@@ -6,8 +6,8 @@ const nav = document.querySelector('.masthead');
 const page=document.documentElement;
 const timeline=document.querySelector('.timeline');
 const stops=[
-  ['.portrait-stage',[23,18,31]],['#about',[39,25,57]],['#skills',[40,25,68]],
-  ['#experience',[50,27,68]],['#work',[26,24,52]],['#lab',[34,22,57]],
+  ['.portrait-stage',[16,15,22]],['#about',[36,26,55]],['#skills',[28,22,43]],
+  ['#experience',[51,29,68]],['#work',[28,25,45]],['#lab',[34,22,57]],
   ['#github',[23,20,36]],['#stack',[37,21,51]],['#contact',[43,24,53]]
 ].map(([selector,color])=>({element:document.querySelector(selector),color}));
 const clamp=value=>Math.max(0,Math.min(1,value));
@@ -18,7 +18,7 @@ function updateScrollScene(){
   const focus=window.innerHeight*.47;
   const positions=stops.map(({element})=>element.getBoundingClientRect().top);
   const heroBlend=clamp((positions[1]-focus)/Math.max(1,window.innerHeight*.55));
-  page.style.setProperty('--hero-glow',(.29*heroBlend).toFixed(3));
+  page.style.setProperty('--hero-glow',(.58*heroBlend).toFixed(3));
   const next=positions.findIndex(position=>position>focus);
   const right=next<0?positions.length-1:next;
   const left=Math.max(0,right-1);
@@ -67,6 +67,8 @@ async function loadRepositories() {
     const records = await response.json();
     if (!Array.isArray(records)) throw new Error('Expected a list of repositories');
     const repositories = new Map(records.map(repo=>[repo.name,repo]));
+    const starCount = records.reduce((total,repo)=>total+repo.stargazers_count,0);
+    githubSection.querySelector('#repo-stars').textContent = starCount + (response.headers.get('link')?.includes('rel="next"') ? '+' : '');
     const languages = new Map();
     for (const repo of records) {
       if (repo.language) languages.set(repo.language,(languages.get(repo.language)||0)+1);
@@ -93,10 +95,43 @@ async function loadRepositories() {
   }
 }
 
+async function loadActivity(){
+  // GitHub returns a bounded public event feed. Describe exactly which events the grid counts.
+  try {
+    const response=await fetch('https://api.github.com/users/zachleyyy/events/public?per_page=100',{
+      signal:AbortSignal.timeout(6000),credentials:'omit'
+    });
+    if(!response.ok)return;
+    const events=await response.json();
+    if(!Array.isArray(events) || !events.length)return;
+    const today=new Date().toISOString().slice(0,10);
+    const counts=new Map();
+    for(const event of events){
+      if(!event.created_at)continue;
+      const day=event.created_at.slice(0,10);
+      counts.set(day,(counts.get(day)||0)+1);
+    }
+    const figure=githubSection.querySelector('.repo-activity'), grid=figure.querySelector('.activity-days');
+    let total=0;
+    for(let offset=55;offset>=0;offset--){
+      const day=new Date(Date.parse(today)-offset*86400000).toISOString().slice(0,10);
+      const count=counts.get(day)||0, cell=document.createElement('span');
+      total+=count;
+      cell.dataset.level=Math.min(count,4);
+      cell.title=day+' · '+count+(count===1?' event':' events');
+      grid.append(cell);
+    }
+    figure.querySelector('#activity-period').textContent='8 weeks · latest public events';
+    grid.setAttribute('aria-label',total+' events in the latest public GitHub feed across the last eight weeks, through '+today+' UTC.');
+    figure.hidden=false;
+  } catch { /* Repository links remain available when GitHub rate limits the public feed. */ }
+}
+
 const githubObserver = new IntersectionObserver(([entry])=>{
   if (!entry.isIntersecting) return;
   githubObserver.disconnect();
   loadRepositories();
+  loadActivity();
 },{rootMargin:'260px'});
 githubObserver.observe(githubSection);
 
@@ -106,6 +141,7 @@ window.addEventListener('pointermove',event=>{
   cursorLight.style.setProperty('--spot-x',event.clientX+'px');
   cursorLight.style.setProperty('--spot-y',event.clientY+'px');
   cursorLight.classList.add('is-visible');
+  cursorLight.classList.toggle('over-control',Boolean(event.target.closest?.('a,button,input,textarea')));
 },{passive:true});
 function hideCursorLight(){cursorLight.classList.remove('is-visible');}
 window.addEventListener('pointerout',event=>{if(!event.relatedTarget)hideCursorLight();});

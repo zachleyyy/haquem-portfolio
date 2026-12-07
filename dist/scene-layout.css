@@ -1,0 +1,171 @@
+/* Opening, biography and studio share a single stage. */
+.masthead {
+  background:linear-gradient(to bottom,rgb(var(--ambient-light,20 16 28) / .93),rgb(var(--ambient-light,20 16 28) / .90) 72%,transparent);
+  border:0;backdrop-filter:none;
+}
+.masthead .header-resume {border:0;background:none;color:var(--text)}
+.masthead .nav-items a[aria-current="location"]::after {display:none}
+.masthead .nav-items a {color:var(--text)}
+.masthead .nav-items a:hover,.masthead .nav-items a[aria-current] {color:var(--accent)}
+.reading-progress {background:transparent}
+.scroll-light {
+  background:
+    radial-gradient(ellipse 35% 50% at 50% 93%,rgb(164 71 253 / var(--hero-glow,.45)),transparent),
+    radial-gradient(ellipse 27% 66% at 0 50%,rgb(150 87 229 / .09),transparent),
+    linear-gradient(117deg,rgb(var(--ambient-light,18 16 24)),rgb(var(--ambient-light,18 16 24) / .62) 70%,rgb(var(--ambient-light,18 16 24) / .83)),#08080b;
+}
+.cursor-light {z-index:8}
+.cursor-light::after {width:36px;height:36px;background:#d099f96b;box-shadow:0 0 25px 7px #b479ff47;mix-blend-mode:screen}
+.cursor-light {background:radial-gradient(circle 140px at var(--spot-x,50%) var(--spot-y,50%),#b879f826,transparent 80%)}
+.cursor-light.over-control::after {width:17px;height:17px;opacity:.65}
+.journey-active #avatar,.journey-active #workshop-canvas {display:none}
+.portrait-stage .portrait {mask-image:linear-gradient(to bottom,#000 87%,transparent)}
+.portrait-stage .surname {color:#d59aff}
+#top .profile .kicker {
+  margin:0 0 clamp(18px,3vh,36px);font:550 clamp(16px,1.55vw,24px)/1.2 "Space Grotesk",sans-serif;
+  text-transform:uppercase;letter-spacing:.24em;color:var(--accent);
+}
+#top .profile .bio {font-size:clamp(23px,2.12vw,36px);font-weight:620;line-height:1.24;letter-spacing:-.025em;color:var(--text);margin:0;max-width:31ch}
+.profile-links {gap:clamp(18px,3vw,54px);margin-top:clamp(22px,5vh,48px)}
+.profile-links a {font:500 clamp(10px,.88vw,14px)/1.5 "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.035em}
+.profile-links strong {font-size:clamp(32px,3.7vw,60px);margin-bottom:5px}
+.profile-links a:nth-child(2) strong {color:#ab9dff}
+.profile-links a:nth-child(3) strong {color:#edb3ff}
+.skill-region {position:relative;isolation:isolate}
+.workshop-ribbon {overflow:hidden;border-block:1px solid #b18ade36;background:#14101bbd;transform:skewY(-2deg);pointer-events:none}
+.workshop-ribbon>div {display:flex;width:max-content;animation:skills-flow 37s linear infinite}
+.workshop-ribbon span {display:block;white-space:pre;padding:.23em 0;font-size:clamp(31px,4.45vw,80px);line-height:1.1;text-transform:uppercase;font-weight:700;letter-spacing:-.035em;color:#e0cfef}
+.workshop-ribbon i {font:400 .40em/1 sans-serif;color:#bd7ef4;vertical-align:middle;margin:0 .9em}
+@keyframes skills-flow {to{transform:translateX(-50%)}}
+.workshop-visual h2 {position:relative;z-index:2;text-transform:uppercase;font-size:clamp(31px,3.1vw,58px);font-weight:700;line-height:.97;letter-spacing:-.035em;margin:0}
+.workshop-layout .skill-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,17px)}
+.workshop-layout .skill-grid article {
+  --skill-color:#c08aff;position:relative;gap:9px;min-height:0;padding:clamp(15px,1.25vw,24px);
+  background:#100e18e8;border:1px solid #aa8ec321;border-radius:5px;
+}
+.workshop-layout .skill-grid article:nth-child(3n+2) {--skill-color:#aaa3ff}
+.workshop-layout .skill-grid article:nth-child(3n) {--skill-color:#df9acf}
+.skill-grid article img {width:23px;height:23px;filter:brightness(0) saturate(100%) invert(71%) sepia(57%) saturate(1353%) hue-rotate(216deg)}
+.workshop-layout .skill-grid h3 {font-size:clamp(15px,1.18vw,22px);line-height:1.16;letter-spacing:.01em}
+.workshop-layout .skill-grid h3 a {color:var(--text);text-decoration:none}
+.workshop-layout .skill-grid h3 a::after {content:"";position:absolute;inset:0}
+.workshop-layout .skill-grid article:hover,.workshop-layout .skill-grid article:focus-within {border-color:var(--skill-color);background:#201728}
+.workshop-layout .skill-grid p:not(.stack) {margin:0;font-size:clamp(13px,.96vw,17px);line-height:1.43}
+.skill-tools {display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.skill-tools span {border:1px solid #88779461;color:#e7dced;border-radius:16px;padding:2px 7px;font:550 11px/1.35 "Space Grotesk",sans-serif}
+.motion-paused .workshop-ribbon>div {animation-play-state:paused}
+.career>.section-title h2,#work .section-title h2,#github .section-title h2,.lab h2,.footer-main h2 {font-weight:470;letter-spacing:-.05em}
+.career>.section-title h2 span,#work h2 span,#github h2 span,.lab h2 span,.footer-main h2 span {
+  color:#d3a4ff;background:linear-gradient(105deg,#eacaff,#b67cff 60%,#a59aff);background-clip:text;-webkit-text-fill-color:transparent;
+}
+.career .timeline li {--year:#d5acff}
+.career .timeline li:nth-child(2){--year:#b7a6ff}
+.career .timeline li:nth-child(3){--year:#cf91fa}
+.career .timeline li:nth-child(4){--year:#e5a3d9}
+.career .timeline li::before {display:none}
+.career .timeline::after {
+  content:"";position:absolute;left:var(--spine,50%);top:calc(var(--career-progress,0)*100%);
+  transform:translate(-40%,-50%);border-radius:50%;width:10px;height:10px;background:#e4c4ff;box-shadow:0 0 18px 4px #b87afc;
+}
+#work .showcase {border:0;border-block:1px solid #88729c60;border-radius:0;background:transparent}
+.showcase-controls {border:0}
+.showcase .project:not([hidden]) {animation:project-enter .38s cubic-bezier(.22,.72,.18,1) both}
+@keyframes project-enter {from{opacity:.3;transform:translateX(16px)}}
+#work .project-art {background:#120f1b;padding:8px}
+#work .project-art img {width:100%;height:auto;object-fit:contain}
+@media(min-width:741px) {
+  .portrait-stage .portrait {width:min(57vw,94svh);bottom:-6svh}
+  .portrait-stage .name-block {left:clamp(4%,16.4vw,18%);top:50%}
+  .portrait-stage .name-block h1 {font-size:clamp(39px,3.12vw,68px)}
+  .portrait-stage .practice {left:68.5%;width:30%;top:51%}
+  .social-rail,.journey-active .social-rail {position:fixed;z-index:5;bottom:30px;left:24px}
+  #top .profile {width:95%;max-width:1800px;min-height:96svh;padding-block:6svh;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%}
+  .profile-copy {min-width:0}
+  .profile-character {width:min(59vw,91svh);height:min(59vw,91svh);justify-self:center}
+  #skills .frame {width:94%;max-width:1800px;padding:0 0 5svh}
+  .workshop-layout {grid-template-columns:1fr 1fr;align-items:center;gap:3vw;min-height:83svh}
+  .workshop-visual {display:flex;align-items:center;position:relative;top:auto;height:min(82svh,58vw)}
+  .workshop-visual h2 {position:absolute;left:0;top:50%;transform:translateY(-50%)}
+  .workshop-stage {margin:0 0 0 auto;width:86%;height:100%;aspect-ratio:auto}
+  .workshop-layout .skill-grid {padding-block:3vh}
+  .career {padding-block:8svh 10svh}
+  .career .timeline {margin-top:6svh;background-position:50% 0}
+  .career .timeline::before {left:50%}
+  .career .timeline li {grid-template-columns:1fr 1fr;align-items:center;padding:20px 0;min-height:112px}
+  .career-role {display:grid;grid-template-columns:1.24fr 1fr;gap:0 16px;padding-right:9%}
+  .career-role h3 {font-size:clamp(22px,2.0vw,38px);margin:0;align-self:end}
+  .career .timeline .career-date {grid-column:2;grid-row:1/3;align-self:center;font:500 clamp(21px,2.4vw,44px)/1.03 "Space Grotesk",sans-serif;color:var(--year);max-width:9ch;margin:0}
+  .career-role .career-org {grid-column:1;line-height:1.25;font-size:clamp(13px,1.16vw,20px)}
+  .career-summary {font-size:clamp(15px,1.23vw,21px)}
+  #work {max-width:1350px}
+  #work .project {min-height:33vh}
+}
+@media (min-width:741px) and (max-width:980px){
+  .portrait-stage .name-block {left:6%}
+  .workshop-layout {gap:2vw;grid-template-columns:.85fr 1.15fr}
+  .workshop-visual h2 {top:8%;transform:none}
+  .workshop-stage {width:100%}
+}
+@media (max-width:740px) {
+  .masthead .header-resume {font-size:0;padding:6px;color:var(--secondary)}
+  .masthead .header-resume::before {content:"Résumé ↓";font-size:11px}
+  .masthead nav {grid-template-columns:auto 1fr auto}
+  .masthead .nav-items {gap:clamp(16px,5vw,32px);font-size:12px}
+  #top .portrait-stage {display:block;height:100svh;min-height:620px;padding:0;isolation:auto}
+  .portrait-stage .name-block,.journey-active .name-block {position:absolute;inset:calc(var(--nav-height) + 4svh) auto auto 5%;text-align:left;transform:none;width:auto}
+  .portrait-stage .name-block h1 {display:block;font-size:clamp(30px,7.5vw,47px)}
+  .portrait-stage .name-line {display:block}
+  .portrait-stage .portrait {position:absolute;inset:auto auto 11svh 50%;transform:translateX(-50%);width:min(118vw,69svh);min-width:0;margin:0;overflow:visible}
+  .portrait-stage .practice,.journey-active .practice {position:absolute;inset:auto 4% 6svh 5%;text-align:left;transform:none;width:auto;margin:0}
+  .portrait-stage .practice .hello {margin:0}
+  .portrait-stage .roles {font-size:clamp(28px,7.6vw,44px);margin:5px 0 11px}
+  .portrait-stage .hero-tools {position:absolute;left:5%;bottom:1svh;justify-content:start;margin:0;gap:6px}
+  .hero-tools .social-rail {display:flex}
+  .profile-character {display:none}
+  #top .profile {width:89%;padding-block:64px 72px}
+  #top .profile .bio {font-size:clamp(23px,5.8vw,31px);line-height:1.26}
+  .profile-links {gap:15px}
+  .profile-links a {max-width:11ch}
+  #skills .section {padding-block:32px 40px}
+  .workshop-visual h2 {position:absolute;left:0;top:8%;font-size:clamp(26px,7vw,41px)}
+  .workshop-visual {display:block}
+  .workshop-stage {width:min(93%,470px);margin-left:auto;margin-right:0;aspect-ratio:1.1}
+  .workshop-layout .skill-grid {gap:8px}
+  .workshop-layout .skill-grid article {padding:13px;gap:7px}
+  .career .timeline {--spine:6px}
+  .career .timeline li {padding-bottom:22px}
+  .career .timeline .career-date {color:var(--year);font:600 15px/1.5 "Space Grotesk",sans-serif}
+  .career>.section-title h2 {text-align:left}
+}
+@media (max-width:350px) {.workshop-layout .skill-grid {grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce) {.workshop-ribbon>div,.showcase .project:not([hidden]) {animation:none}}
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference){
+    body:not(.motion-paused) .career .timeline li {animation:read-row linear both;animation-timeline:view();animation-range:entry 0% entry 92%}
+    @keyframes read-row {from{opacity:.36;transform:translateY(18px)}to{opacity:1;transform:none}}
+  }
+}
+
+
+.repo-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.repo-stats div {border:1px solid #80658b55;border-radius:6px;padding:15px 18px;background:#191520}
+.repo-stats dt {margin-top:6px;font-size:13px}
+.repo-activity {margin:25px 0 27px}
+.repo-activity figcaption {position:static;display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:var(--secondary)}
+.activity-days {display:grid;grid-template-columns:repeat(56,minmax(0,1fr));gap:3px}
+.activity-days span {aspect-ratio:1;max-height:16px;border-radius:2px;background:#38303f}
+.activity-days [data-level="1"] {background:#75538b}
+.activity-days [data-level="2"] {background:#995db7}
+.activity-days [data-level="3"] {background:#b47ad9}
+.activity-days [data-level="4"] {background:#d8a3ff}
+.repo-grid article {border-radius:5px;background:#110f18;border-color:#ae8dc82f;padding:20px}
+.repo-grid article h3 {font-size:clamp(16px,1.3vw,22px)}
+.footer-main h2 {font-size:clamp(44px,4.4vw,77px)}
+.footer-links>a {border-bottom:1px solid #9c84ac66;text-decoration:none;font-size:18px}
+@media(max-width:740px){
+  .repo-stats {gap:5px}
+  .repo-stats div {padding:10px 8px}
+  .repo-stats dd {font-size:22px}
+  .repo-stats dt {font-size:10px}
+  .activity-days {grid-template-columns:repeat(28,minmax(0,1fr));gap:2px}
+}

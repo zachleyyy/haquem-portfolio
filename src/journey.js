@@ -1,5 +1,4 @@
 import { MathUtils } from 'three';
-import { createDeskScene } from './desk.js';
 import { createPerformance } from './performance.js';
 
 const {clamp,lerp,smoothstep}=MathUtils;
@@ -11,7 +10,7 @@ function mixRect(from,to,amount){
     w:lerp(from.w,to.w,amount),h:lerp(from.h,to.h,amount)};
 }
 
-export function startCharacterJourney(hero,portrait,pointer,isRunning){
+export async function startCharacterJourney(hero,portrait,pointer,isRunning,createScene){
   const about=document.querySelector('#about');
   const aboutPortrait=about.querySelector('.profile-character');
   const skills=document.querySelector('#skills');
@@ -26,7 +25,7 @@ export function startCharacterJourney(hero,portrait,pointer,isRunning){
   document.body.append(canvas);
 
   let scene;
-  try {scene=createDeskScene(canvas);}
+  try {scene=await createScene(canvas);}
   catch(error){canvas.remove();throw error;}
 
   const portraitPose=createPerformance();
@@ -44,9 +43,9 @@ export function startCharacterJourney(hero,portrait,pointer,isRunning){
     const start=hero.getBoundingClientRect().top+viewportY+Math.min(hero.offsetHeight*.13,115);
     const profileStart=aboutBounds.top+viewportY;
     const arriveAbout=Math.max(start+1,profileStart-nav.offsetHeight-15);
-    const arriveDesk=viewportY+Math.max(skillsBounds.top-dock,workshop.top-dock-innerHeight*.14);
+    const arriveDesk=viewportY+skillsBounds.top-innerHeight*.24;
     const leaveAbout=Math.min(
-      aboutBounds.bottom+viewportY-innerHeight*(stacked.matches ? .48 : .42),
+      aboutBounds.bottom+viewportY-innerHeight*.98,
       arriveDesk-innerHeight*.19
     );
     const reading=smoothstep(viewportY,start,arriveAbout);
@@ -55,33 +54,32 @@ export function startCharacterJourney(hero,portrait,pointer,isRunning){
     const maxWidth=Math.ceil(Math.max(home.width,profile.width,studio.width)/32)*32;
     const maxHeight=Math.ceil(Math.max(home.height,profile.height,studio.height)/32)*32;
 
-    if(reducedMotion.matches){
+    if(reducedMotion.matches && !isRunning()){
       const destination=viewportY>=arriveDesk?studio:viewportY>=arriveAbout?profile:home;
       return {box:rect(destination),arrival:Number(destination===studio),opacity:1,reading,orbit:.48,maxWidth,maxHeight};
     }
 
-    const lifted=Math.max(0,viewportY-start);
-    const heroY=home.top+lifted-68*(1-Math.exp(-lifted/68));
-    const profileY=stacked.matches?profile.top:Math.max(dock,profile.top);
-    const restingProfile=profile.top+viewportY-arriveAbout;
-    const aboutY=reading===1 ? profileY : stacked.matches ? restingProfile : Math.max(dock,restingProfile);
-    const aboutBox=rect(profile,aboutY);
-    if(stacked.matches){
-      // The narrow layout places the text between the two visuals. Follow the
-      // content on the way out and reveal the desk as its own slot enters.
-      const deskEntry=viewportY+studio.top-innerHeight*.86;
-      const deskArrival=smoothstep(viewportY,deskEntry,deskEntry+innerHeight*.38);
-      if(viewportY>=deskEntry){
-        const opacity=smoothstep(viewportY,deskEntry,deskEntry+innerHeight*.12);
-        return {box:rect(studio,studio.top+36*(1-deskArrival)),arrival:deskArrival,opacity,reading,orbit,maxWidth,maxHeight};
+    if (stacked.matches) {
+      const deskEntry=viewportY+studio.top-innerHeight*.96;
+      if (viewportY < deskEntry) {
+        return {box:rect(home),arrival:0,opacity:1,reading:0,orbit,maxWidth,maxHeight};
       }
-      const opacity=1-smoothstep(viewportY,deskEntry-innerHeight*.15,deskEntry);
-      return {box:mixRect(rect(home,heroY),aboutBox,reading),arrival:0,opacity,reading,orbit,maxWidth,maxHeight};
+      const landing=smoothstep(viewportY,deskEntry,deskEntry+innerHeight*.36);
+      return {box:rect(studio),arrival:landing,opacity:landing,reading:1,orbit,maxWidth,maxHeight};
     }
-    const leaving=smoothstep(viewportY,arriveDesk,arriveDesk+innerHeight*.16);
-    const deskY=lerp(Math.max(dock,studio.top),studio.top,leaving);
-    const from=arrival>0 ? aboutBox : mixRect(rect(home,heroY),aboutBox,reading);
-    return {box:mixRect(from,rect(studio,deskY),arrival),arrival,opacity:1,reading,orbit,maxWidth,maxHeight};
+
+    // Both endpoints are viewport compositions. A slot farther down the page
+    // must never pull the actor below the fold halfway through a camera move.
+    const homeAtRest=home.top+viewportY;
+    const profileTop=profile.top+viewportY-arriveAbout;
+    const aboutY=Math.max(dock*.83,profileTop);
+    const studioAtRest=dock;
+    const toDesk=rect(studio,studioAtRest);
+    const homeY=homeAtRest-Math.min(viewportY,start)*.16;
+    const aboutBox=rect(profile,aboutY);
+    const portraitBox=mixRect(rect(home,homeY),aboutBox,reading);
+    const box=viewportY < arriveDesk ? mixRect(portraitBox,toDesk,arrival) : rect(studio,Math.min(studio.top,dock));
+    return {box,arrival,opacity:1,reading,orbit,maxWidth,maxHeight};
   }
 
   function draw(now){
@@ -102,7 +100,7 @@ export function startCharacterJourney(hero,portrait,pointer,isRunning){
       if(movement<.4 && remaining<.001)view=target;
       else {
         // Catch up after each scroll input without changing the document's own scroll speed.
-        const ease=1-Math.exp(-delta/.058);
+        const ease=1-Math.exp(-delta/.030);
         view={...target,box:mixRect(view.box,target.box,ease),arrival:lerp(view.arrival,target.arrival,ease),
           reading:lerp(view.reading,target.reading,ease),opacity:lerp(view.opacity,target.opacity,ease),orbit:lerp(view.orbit,target.orbit,ease)};
       }

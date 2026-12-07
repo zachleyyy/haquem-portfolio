@@ -10,7 +10,7 @@ const finish=(color,roughness=.55,metalness=.1)=>new MeshStandardMaterial({color
 const graphite=finish(0x292430,.6,.3);
 const suit=finish(0x1c1b22,.75);
 const skin=finish(0xc08261,.6);
-const worktop=finish(0x443c50,.45,.21);
+const worktop=finish(0x81748b,.52,.18);
 const hardware=finish(0x24202b,.43,.4);
 const keycap=finish(0x695779,.5);
 const glow=color=>new MeshBasicMaterial({color});
@@ -60,7 +60,7 @@ function addDesk(scene){
   }
   const display=new Group();
   display.position.set(.51,-.68,2.54);display.rotation.y=-.08;scene.add(display);
-  box(display,hardware,0,0,0,1.91,1.04,.155);
+  box(display,graphite,0,0,0,1.91,1.04,.155);
   box(display,softViolet,0,-.36,.079,1.67,.009,.006);
   box(display,glow(0x1e142e),0,0,-.079,1.79,.91,.013);
   box(display,violet,-.23,.19,-.091,.12,.029,.008);
@@ -72,7 +72,7 @@ function addDesk(scene){
   box(scene,graphite,-1.33,-1.53,2.04,.27,.18,.22);
   box(scene,softViolet,-1.33,-1.57,2.162,.22,.014,.012);
 }
-function addSeatedBody(scene,chair){
+function addSeatedBody(scene,chair,arms){
   oval(chair,graphite,0,-2.49,-.10,.75,.14,.80);
   oval(chair,graphite,0,-1.65,-.70,.79,.94,.17);
   box(chair,hardware,0,-3.25,-.18,.18,1.45,.18);
@@ -87,9 +87,9 @@ function addSeatedBody(scene,chair){
   }
   return [-1,1].map(side=>{
     const shoulder=vec(side*.81,-1.43,.10), elbow=vec(side*.72,-1.80,.69), wrist=vec(side*.37,-1.45,1.40);
-    limb(scene,suit,shoulder,elbow,.43);
-    const bend=limb(scene,suit,elbow,wrist,.34);
-    const hand=new Group();scene.add(hand);
+    const upper=limb(arms,suit,shoulder,elbow,.44);
+    const bend=limb(arms,suit,elbow,wrist,.34);
+    const hand=new Group();arms.add(hand);
     oval(hand,skin,0,0,.115,.16,.083,.21);
     const fingers=Array.from({length:4},(_,i)=>{
       const finger=oval(hand,skin,(i-1.5)*.065,-.015,.24,.037,.04,.124-(i===3?.027:0));
@@ -97,9 +97,11 @@ function addSeatedBody(scene,chair){
     });
     return (time,typing=1)=>{
       const phase=time*8+side*1.7;
-      wrist.set(lerp(side*.65,side*.38+.085*Math.sin(time*2.25+side),typing),
-        lerp(-2.27,-1.44+.052*Math.sin(phase),typing),
-        lerp(.46,1.39+.06*Math.sin(time*3.1+side),typing));
+      elbow.set(side*lerp(.89,.72,typing),lerp(-2.03,-1.80,typing),lerp(.16,.69,typing));
+      upper();
+      wrist.set(lerp(side*.81,side*.38+.085*Math.sin(time*2.25+side),typing),
+        lerp(-2.52,-1.44+.052*Math.sin(phase),typing),
+        lerp(.20,1.39+.06*Math.sin(time*3.1+side),typing));
       bend();
       hand.position.copy(wrist);
       hand.rotation.y=-side*.14;
@@ -118,7 +120,9 @@ export function createDeskScene(canvas){
   scene.add(seated,furniture);
   const chair=new Group();
   seated.add(chair);
-  const hands=addSeatedBody(seated,chair);
+  const arms=new Group();
+  scene.add(arms);
+  const hands=addSeatedBody(seated,chair,arms);
   addDesk(furniture);
   // Flat contact shadow places the furniture on a shared floor without drawing a background plane.
   for(let i=0;i<7;i++){
@@ -143,7 +147,7 @@ export function createDeskScene(canvas){
         lerp(7,lerp(8.2,9.4,orbit),travel)
       );
       camera.lookAt(.22*travel,lerp(.015,-1.31,travel)+aboutEmphasis*.26,1.03*travel);
-      camera.zoom=lerp(1,lerp(.94,1.02,orbit),travel)+aboutEmphasis*.12;
+      camera.zoom=lerp(1,lerp(1.02,1.06,orbit),travel)+aboutEmphasis*.045;
       camera.updateProjectionMatrix();
 
       const atDesk={yaw:.14+.055*Math.sin(time*1.1),pitch:.18+.035*Math.sin(time*1.6),

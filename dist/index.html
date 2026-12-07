@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="intro.css"><script src="intro.js" defer></script>
   <script src="portfolio.js" defer></script>
   <script src="sections.js" defer></script>
-<meta property="og:type" content="website"><meta property="og:title" content="Haquem Amaney | Data Engineering Portfolio"><meta property="og:description" content="Explore working Python and SQL examples, Power BI models, and Haquem Amaney’s public résumé."><meta property="og:url" content="https://haquemamaney.vercel.app/"><meta property="og:image" content="https://haquemamaney.vercel.app/assets/portfolio-preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sections.css"><link rel="stylesheet" href="scroll-scenes.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="project-chat.css"><script src="project-chat.js" defer></script><script defer src="avatar.js"></script></head>
+<meta property="og:type" content="website"><meta property="og:title" content="Haquem Amaney | Data Engineering Portfolio"><meta property="og:description" content="Explore working Python and SQL examples, Power BI models, and Haquem Amaney’s public résumé."><meta property="og:url" content="https://haquemamaney.vercel.app/"><meta property="og:image" content="https://haquemamaney.vercel.app/assets/portfolio-preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sections.css"><link rel="stylesheet" href="scroll-scenes.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="scene-layout.css"><link rel="stylesheet" href="project-chat.css"><script src="project-chat.js" defer></script><script defer src="avatar.js"></script></head>
 <body id="top">
 <div class="scroll-light" aria-hidden="true"></div>
 <div class="cursor-light" aria-hidden="true"></div>
@@ -40,7 +40,7 @@
     <h1 aria-label="Haquem Amaney"><span class="name-line" aria-hidden="true">Haquem</span><span class="name-line surname" aria-hidden="true">Amaney</span></h1>
   </div>
   <div class="practice">
-    <p class="hello">My work spans</p>
+    <p class="hello">I work in</p>
     <p class="roles" aria-label="Data engineering, HR analytics and automation">
       <span class="role" aria-hidden="true">Data engineering</span><span class="role" aria-hidden="true" hidden>HR analytics</span><span class="role" aria-hidden="true" hidden>Automation</span>
     </p>
@@ -62,38 +62,37 @@
     <img src="assets/haquem-studio-portrait.webp" alt="" width="960" height="960" loading="lazy">
   </figure>
   <div class="profile-copy">
-    <p class="kicker">About me</p>
-    <h2 id="about-heading">From raw records to <span>reliable reporting.</span></h2>
-    <p>I’m Haquem, an HR analyst in Ipoh with a background in data engineering and a degree in Intelligent Systems Engineering from UiTM.</p>
-    <p>I use Python and SQL to reconcile records and trace exceptions back to their source. I build Power BI and Excel reports so teams can use that data in their day-to-day work.</p>
-    <div class="profile-actions"><a class="view-work" href="#experience">Explore my experience ↓</a><a href="assets/Haquem-Amaney-Resume.pdf" download>Download résumé ↓</a></div>
-    <div class="profile-links"><a href="#work"><strong>5</strong>Featured projects</a><a href="#experience"><strong>4</strong>Roles in my timeline</a></div>
+    <h2 class="kicker" id="about-heading">About me</h2>
+    <p class="bio">I’m Haquem, an HR analyst in Ipoh. I studied Intelligent Systems Engineering at UiTM. Today I use Python and SQL to reconcile records, trace exceptions and build Power BI reports that help teams understand their workforce.</p>
+    <div class="profile-links"><a href="#work"><strong>5</strong>Featured projects</a><a href="#experience"><strong>4</strong>Professional roles</a><a href="https://github.com/zachleyyy/powerbi-workforce-demos"><strong>3</strong>Workforce models</a></div>
   </div>
 
 </section>
 <section id="skills" class="skill-region" aria-labelledby="skills-heading">
+  <div class="workshop-ribbon" aria-hidden="true"><div><span>Python <i>✦</i> SQL <i>✦</i> Power BI <i>✦</i> SQLite <i>✦</i> DAX <i>✦</i> Excel <i>✦</i> </span><span>Python <i>✦</i> SQL <i>✦</i> Power BI <i>✦</i> SQLite <i>✦</i> DAX <i>✦</i> Excel <i>✦</i> </span></div></div>
   <div class="frame section">
     <div class="workshop-layout">
       <div class="workshop-visual">
-        <figure class="workshop-stage" aria-label="Haquem’s cartoon in glasses and a black suit, working at a violet-lit desk">
+        <h2 id="skills-heading">What<br>I <span>do</span></h2>
+        <figure class="workshop-stage" aria-label="Haquem in glasses and a black suit, typing at his desk">
           <img src="assets/haquem-at-desk.webp" alt="" width="864" height="800" loading="lazy">
           <canvas id="workshop-canvas" aria-hidden="true"></canvas>
         </figure>
       </div>
-      <div class="workshop-copy">
-        <div class="section-title"><h2 id="skills-heading">What I do<span>.</span></h2></div>
-        <div class="skill-grid">
-          <article><h3>Build data pipelines</h3><p>Validate incoming records, remove duplicates, and preserve a trace from the output back to the source.</p><p class="stack">Python · SQL · SQLite</p><a href="measurement-quality-pipeline.html">Measurement quality pipeline ↗</a></article>
-          <article><h3>Model workforce data</h3><p>Bring staffing, employee movements, and attrition into reporting models that can answer different workforce questions.</p><p class="stack">Power BI · DAX · Power Query</p><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Workforce reporting models ↗</a></article>
-          <article><h3>Automate checks and handoffs</h3><p>Apply approved spreadsheet changes, flag conflicts for review, and make the same checks repeatable.</p><p class="stack">Python · Excel · openpyxl</p><a href="workbook-category-reconciler.html">Workbook category reconciliation ↗</a></article>
-        </div>
+      <div class="skill-grid">
+          <article><img src="assets/icons/database.svg" width="24" height="24" alt=""><h3><a href="measurement-quality-pipeline.html">Data pipelines</a></h3><p>Trace each CSV reading through validation and into SQLite.</p><div class="skill-tools"><span>Python</span><span>SQL</span><span>SQLite</span></div></article>
+          <article><img src="assets/icons/chart-bar.svg" width="24" height="24" alt=""><h3><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Workforce analytics</a></h3><p>Model staffing, movement and attrition in Power BI.</p><div class="skill-tools"><span>Power BI</span><span>DAX</span></div></article>
+          <article><img src="assets/icons/table.svg" width="24" height="24" alt=""><h3><a href="workbook-category-reconciler.html">Workbook automation</a></h3><p>Apply approved edits and verify the rest of a workbook byte for byte.</p><div class="skill-tools"><span>Python</span><span>openpyxl</span></div></article>
+          <article><img src="assets/icons/git-pull-request.svg" width="24" height="24" alt=""><h3><a href="structured-intake-review.html">Exception review</a></h3><p>Keep conflicting versions visible for review when records disagree.</p><div class="skill-tools"><span>Python</span><span>Decimal</span></div></article>
+          <article><img src="assets/icons/terminal-window.svg" width="24" height="24" alt=""><h3><a href="#experience">Database operations</a></h3><p>Investigate integration timeouts and automate recurring database health checks.</p><div class="skill-tools"><span>Bash</span><span>SQL</span></div></article>
+          <article><img src="assets/icons/stack.svg" width="24" height="24" alt=""><h3><a href="https://github.com/zachleyyy/jom-cha-inventory-manager">Inventory systems</a></h3><p>Track shop stock and connect ingredient movements to recipes.</p><div class="skill-tools"><span>TypeScript</span><span>PostgreSQL</span></div></article>
       </div>
     </div>
   </div>
 </section>
 
 <section class="frame section career" id="experience" aria-labelledby="career-heading">
-  <div class="section-title"><h2 id="career-heading">Career timeline<span>.</span></h2><a href="assets/Haquem-Amaney-Resume.pdf" download>Download résumé ↓</a></div>
+  <div class="section-title"><h2 id="career-heading">My career &amp;<br><span>experience</span></h2></div>
   <ol class="timeline">
     <li><div class="career-role"><p class="career-date"><time datetime="2026-03">Mar 2026</time> – present</p><h3>HR Analyst</h3><p class="career-org">Coherent Corp. · Ipoh</p></div><p class="career-summary">Built a Python and SQLite attendance pipeline with quarterly summaries and exception tracking. Developed Power BI models for headcount, staffing, and attrition.</p></li>
     <li><div class="career-role"><p class="career-date"><time datetime="2025-10">Oct 2025</time> – <time datetime="2026-03">Mar 2026</time></p><h3>Data Engineer</h3><p class="career-org">Examedia Solutions · Ipoh</p></div><p class="career-summary">Supported production databases, investigated integration timeouts, and automated recurring health checks with Bash.</p></li>
@@ -101,7 +100,7 @@
     <li><div class="career-role"><p class="career-date"><time datetime="2021-09">Sep 2021</time> – <time datetime="2022-02">Feb 2022</time></p><h3>Web Developer Intern</h3><p class="career-org">Azam Gemilang Group · Ipoh</p></div><p class="career-summary">Built a supervisor website using PHP, JavaScript, and Bootstrap, and worked on WordPress customization.</p></li>
   </ol>
 </section>
-<section class="frame section" id="work"><div class="section-title"><h2>Selected work<span>.</span></h2><a href="https://github.com/zachleyyy">GitHub profile ↗</a></div>
+<section class="frame section" id="work"><div class="section-title"><h2>Selected <span>work</span></h2><a href="https://github.com/zachleyyy">GitHub profile ↗</a></div>
 <div id="filters" class="controls" aria-label="Filter projects" hidden><button aria-pressed="true" data-filter="all">All projects</button><button aria-pressed="false" data-filter="pipeline">Data pipelines</button><button aria-pressed="false" data-filter="automation">Automation</button><button aria-pressed="false" data-filter="bi">Analytics</button><button aria-pressed="false" data-filter="app">Applications</button></div>
 <div class="showcase" role="region" aria-label="Project showcase">
 <div class="projects">
@@ -119,7 +118,7 @@
     <p class="sr-only" id="showcase-status" aria-live="polite"></p>
   </div>
 </section>
-<section class="lab-region" id="lab"><div class="frame lab"><div><p class="kicker">Interactive demo</p><h2>Data playground<span>.</span></h2><p>Change the limit to see which readings the pipeline flags. The demo uses five synthetic rows from the measurement quality project.</p><a href="assets/measurement-quality-pipeline-example.html">Open the full sample report ↗</a></div><div class="playground-data">
+<section class="lab-region" id="lab"><div class="frame lab"><div><p class="kicker">Interactive demo</p><h2>Data <span>playground</span></h2><p>Change the limit to see which readings the pipeline flags. The demo uses five synthetic rows from the measurement quality project.</p><a href="assets/measurement-quality-pipeline-example.html">Open the full sample report ↗</a></div><div class="playground-data">
   <div class="playground-metrics" aria-label="Pipeline counts">
     <div><strong>5</strong><span>Source rows</span></div><div><strong>3</strong><span>Retained</span></div>
     <div><strong id="flagged-count">1</strong><span>Out of range</span></div>
@@ -130,16 +129,24 @@
 </tbody></table></div></div></div></div></section>
 <section class="repo-region" id="github" aria-labelledby="github-heading">
   <div class="frame section">
-    <div class="section-title"><h2 id="github-heading">On GitHub<span>.</span></h2><a href="https://github.com/zachleyyy">Browse @zachleyyy ↗</a></div>
+    <div class="section-title"><h2 id="github-heading">Live from <span>GitHub</span></h2><a href="https://github.com/zachleyyy">Browse @zachleyyy ↗</a></div>
     <p class="repo-status" id="repo-status">Selected public repositories.</p>
     <dl class="repo-stats" hidden>
       <div><dt>Public repositories</dt><dd id="repo-total"></dd></div>
       <div><dt>Most-used primary language</dt><dd id="repo-language"></dd></div>
+      <div><dt>Stars on public repos</dt><dd id="repo-stars"></dd></div>
     </dl>
+    <figure class="repo-activity" hidden>
+      <figcaption>Recent public activity <span id="activity-period"></span></figcaption>
+      <div class="activity-days" role="img"></div>
+    </figure>
     <div class="repo-grid">
       <article data-repo="haquem-portfolio"><h3><a href="https://github.com/zachleyyy/haquem-portfolio">Portfolio website ↗</a></h3><p>Interactive 3D portrait, project case studies, and a guide to my work.</p><p class="repo-meta">JavaScript</p></article>
       <article data-repo="measurement-quality-pipeline"><h3><a href="https://github.com/zachleyyy/measurement-quality-pipeline">Measurement quality pipeline ↗</a></h3><p>Traceable CSV-to-SQLite pipeline with validation and an exception report.</p><p class="repo-meta">Python</p></article>
       <article data-repo="powerbi-workforce-demos"><h3><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Power BI workforce demos ↗</a></h3><p>Synthetic workforce models for staffing, movement, and attrition.</p><p class="repo-meta">Power BI</p></article>
+      <article data-repo="workbook-category-reconciler"><h3><a href="https://github.com/zachleyyy/workbook-category-reconciler">Workbook reconciliation ↗</a></h3><p>Review conflicting spreadsheet edits and trace each approved change.</p><p class="repo-meta">Python</p></article>
+      <article data-repo="structured-intake-review"><h3><a href="https://github.com/zachleyyy/structured-intake-review">Structured intake review ↗</a></h3><p>Validate incoming messages and isolate conflicting records.</p><p class="repo-meta">Python</p></article>
+      <article data-repo="jom-cha-inventory-manager"><h3><a href="https://github.com/zachleyyy/jom-cha-inventory-manager">Jom-Cha inventory manager ↗</a></h3><p>Follow stock levels and recipe movements in an inventory ledger.</p><p class="repo-meta">TypeScript</p></article>
     </div>
   </div>
 </section>
@@ -153,7 +160,7 @@
 </section></main>
 <footer id="contact" class="contact-footer">
   <div class="frame footer-main">
-    <div><p class="kicker">Contact</p><h2>Let’s connect<span>.</span></h2><p class="footer-copy">For conversations about data engineering, workforce analytics, or automation, message me on LinkedIn.</p><a class="view-work" href="https://www.linkedin.com/in/haquemamaney/">Message me on LinkedIn ↗</a></div>
+    <div><p class="kicker">Contact</p><h2>Let’s <span>connect</span></h2><p class="footer-copy">For conversations about data engineering, workforce analytics, or automation, message me on LinkedIn.</p><a class="view-work" href="https://www.linkedin.com/in/haquemamaney/">Message me on LinkedIn ↗</a></div>
     <div class="footer-links">
       <div class="message-draft" hidden><label for="contact-note">Draft a LinkedIn message</label><textarea id="contact-note" rows="4" maxlength="3000"></textarea><button type="button" id="copy-note">Copy message</button><p id="note-status" role="status"></p></div>
       <h3>Find me</h3><a href="https://github.com/zachleyyy">GitHub ↗</a><a href="#github">Repository activity ↓</a><a href="assets/Haquem-Amaney-Resume.pdf" download>Public résumé ↓</a>

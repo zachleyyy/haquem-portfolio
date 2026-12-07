@@ -1,7 +1,7 @@
 import { startCharacterJourney } from './journey.js';
-import { startWorkshop } from './workshop.js';
-import { createCharacter } from './character.js';
-import { createPerformance, loadTurntable } from './performance.js';
+import { createDeskScene } from './desk.js';
+import { createBakedScene } from './baked-scene.js';
+import Lenis from 'lenis';
 
 const stage = document.querySelector('.portrait-stage');
 const figure = stage.querySelector('.portrait');
@@ -9,9 +9,19 @@ const button = stage.querySelector('#motion');
 const roles = [...stage.querySelectorAll('.role')];
 const clock = { seconds: 0, frame: 0, last: 0 };
 let introVisible = Boolean(document.querySelector('.entry-screen:not([hidden])'));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let running = true;
+try { running = localStorage.getItem('portfolio-motion') !== 'paused'; } catch {}
+let wheel;
+function syncWheel() {
+  wheel?.destroy();
+  wheel = undefined;
+  if (running && !reduced.matches && matchMedia('(pointer: fine)').matches) {
+    wheel = new Lenis({autoRaf:true, lerp:.135, stopInertiaOnNavigate:true,
+      prevent:node=>node.closest('#project-chat,textarea,select,input')});
+  }
+}
 let onScreen = true;
-let renderPortrait;
 let journey;
 let roleIndex = 0;
 let nextRole = 3.8;
@@ -60,7 +70,6 @@ function tick(time) {
   if (clock.last) clock.seconds += Math.min((time-clock.last)/1000,.12);
   clock.last = time;
   updateTitles();
-  renderPortrait?.(clock.seconds);
   clock.frame = requestAnimationFrame(tick);
 }
 function refresh() {
@@ -69,9 +78,10 @@ function refresh() {
   clock.frame = requestAnimationFrame(tick);
 }
 button.hidden = false;
-button.addEventListener('click', () => {
-  running = !running;
+function syncMotion() {
   stage.classList.toggle('is-paused', !running);
+  document.body.classList.toggle('motion-paused', !running);
+  syncWheel();
   const label = running ? 'Pause animations' : 'Play animations';
   button.setAttribute('aria-label',label);
   button.title = label;
@@ -84,7 +94,12 @@ button.addEventListener('click', () => {
   }
   refresh();
   journey?.refresh();
-});
+}
+syncMotion();
+button.addEventListener('click', () => { running = !running;
+  try { localStorage.setItem('portfolio-motion', running ? 'playing' : 'paused'); } catch {}
+  syncMotion(); });
+reduced.addEventListener('change', syncWheel);
 window.addEventListener('pointermove', event => {
   if(event.pointerType==='touch' || !onScreen) return;
   const rect=stage.getBoundingClientRect();
@@ -95,6 +110,7 @@ window.addEventListener('pointerout',e=>{if(!e.relatedTarget){pointer.x=0;pointe
 new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;refresh();}).observe(stage);
 document.addEventListener('visibilitychange',refresh);
 function revealTitles() {
+  if (!running) return;
   nameLines.forEach(line=>animateLine(line));
   animateLine(roles[roleIndex]);
   nextRole = clock.seconds + 3.8;
@@ -110,58 +126,16 @@ if (introVisible) {
 }
 refresh();
 
-const canvas=figure.querySelector('canvas');
-const poseAt=createPerformance();
-async function showTurntable(){
-  renderPortrait=undefined;
-  figure.classList.remove('ready');
-  const flat=canvas.cloneNode(false);
-  canvas.replaceWith(flat);
+async function prepareCharacter(baked = false) {
   try {
-    const draw=await loadTurntable(flat);
-    renderPortrait=t=>draw(poseAt(t,pointer));
-    renderPortrait(clock.seconds);
-    figure.classList.add('ready');
-  } catch { /* Keep the accessible portrait poster if neither renderer is available. */ }
-}
-function prepareSeparateScenes() {
-  try {
-    const character=createCharacter(canvas);
-    renderPortrait=t=>character.render(poseAt(t,pointer));
-    function resize(){
-      character.resize();
-      renderPortrait?.(clock.seconds);
-    }
-    resize();
-    const observer=new ResizeObserver(resize);observer.observe(figure);
-    figure.classList.add('ready');
-    canvas.addEventListener('webglcontextlost',()=>{
-      observer.disconnect();showTurntable();
-    });
-  } catch {
-    showTurntable();
-  }
-  startWorkshop();
-}
-
-function prepareCharacter() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    prepareSeparateScenes();
-    return;
-  }
-  try {
-    journey=startCharacterJourney(stage,figure,pointer,()=>running);
-    journey.canvas.addEventListener('webglcontextlost',()=>{
+    journey = await startCharacterJourney(stage,figure,pointer,()=>running,baked ? createBakedScene : createDeskScene);
+    if (!baked) journey.canvas.addEventListener('webglcontextlost', () => {
       journey.stop();
-      journey=undefined;
-      prepareSeparateScenes();
-    },{once:true});
+      prepareCharacter(true);
+    }, {once:true});
   } catch {
-    prepareSeparateScenes();
+    if (!baked) await prepareCharacter(true);
+    // The in-page posters remain visible if neither renderer can start.
   }
 }
-if (introVisible) {
-  document.addEventListener("portfolio:intro-end", prepareCharacter, {once:true});
-} else {
-  prepareCharacter();
-}
+prepareCharacter();
