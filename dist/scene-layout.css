@@ -34,7 +34,14 @@
 .skill-region {position:relative;isolation:isolate}
 .workshop-ribbon {overflow:hidden;border-block:1px solid #b18ade36;background:#14101bbd;transform:skewY(-2deg);pointer-events:none}
 .workshop-ribbon>div {display:flex;width:max-content;animation:skills-flow 21s linear infinite}
-.workshop-ribbon>div.scroll-lettering {animation:none}
+.ribbon-pass::after {content:"";display:block;height:16svh}
+.ribbon-pass .workshop-ribbon {position:sticky;top:36svh}
+.workshop-ribbon.scrubs>div {animation:ribbon-idle var(--tile-period,42s) linear infinite;will-change:transform,translate}
+.workshop-ribbon.scrubs>div>span {flex:none}
+@keyframes ribbon-idle {from {translate:0px} to {translate:var(--tile-end)}}
+.workshop-ribbon.scrubbing>div,.motion-paused .workshop-ribbon.scrubs>div {animation-play-state:paused}
+.workshop-ribbon.scrubs b {display:inline-block;transform:skewX(var(--letter-lean,0deg));transition:transform .16s ease-out}
+@media(prefers-reduced-motion:reduce) {.workshop-ribbon.scrubs b {transform:none}}
 .workshop-ribbon b {font-weight:inherit}
 .workshop-ribbon b:nth-of-type(even) {color:#bc90d8}
 @supports (-webkit-text-stroke:1px purple) {

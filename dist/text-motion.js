@@ -70,7 +70,45 @@
   }
 
   const moveIntro = marquee(intro.querySelector('.entry-track'), 180, 125);
-  const moveRibbon = marquee(document.querySelector('.workshop-ribbon > div'), 22, 16);
+  const pass = document.querySelector('.ribbon-pass');
+  const ribbon = pass.querySelector('.workshop-ribbon');
+  const track = ribbon.firstElementChild;
+  const tile = track.firstElementChild;
+  let tileWidth = 0, ribbonTop = 0, coastTimer;
+  function measureRibbon() {
+    tileWidth = tile.getBoundingClientRect().width;
+    if (!tileWidth) return;
+    // Allow one tile for the scroll offset and another for the independent idle loop.
+    const copies = Math.ceil(ribbon.clientWidth / tileWidth) + 2;
+    while (track.children.length < copies) track.append(tile.cloneNode(true));
+    while (track.children.length > copies) track.lastElementChild.remove();
+    track.style.setProperty('--tile-end', -tileWidth + 'px');
+    track.style.setProperty('--tile-period', (tileWidth / (reduced.matches ? 18 : 32)) + 's');
+    ribbonTop = pass.getBoundingClientRect().top + window.scrollY;
+    ribbon.classList.add('scrubs');
+    scrubRibbon(window.scrollY, 0);
+  }
+  function scrubRibbon(y, delta) {
+    if (!tileWidth || body.classList.contains('motion-paused')) return;
+    const travel = (y - ribbonTop + innerHeight) * (reduced.matches ? 2.8 : 3.2);
+    const pixels = ((travel % tileWidth) + tileWidth) % tileWidth;
+    track.style.transform = 'translate3d(' + -pixels + 'px,0,0)';
+    if (!delta) return;
+    // Hold the idle phase during input. A reversed gesture retraces the same words.
+    if (pass.getBoundingClientRect().bottom < 0 || pass.getBoundingClientRect().top > innerHeight) return;
+    ribbon.classList.add('scrubbing');
+    track.style.setProperty('--letter-lean', Math.max(-8, Math.min(8, -delta * .45)) + 'deg');
+    clearTimeout(coastTimer);
+    coastTimer = setTimeout(() => {
+      ribbon.classList.remove('scrubbing');
+      track.style.removeProperty('--letter-lean');
+    }, 240);
+  }
+  const ribbonResize = new ResizeObserver(measureRibbon);
+  for (const element of [tile, pass, document.body]) ribbonResize.observe(element);
+  reduced.addEventListener('change', measureRibbon);
+  window.addEventListener('pageshow', measureRibbon);
+  measureRibbon();
   const hero = document.querySelector('.portrait-stage');
   let lastY = window.scrollY;
   function onScroll() {
@@ -80,7 +118,7 @@
     if (body.classList.contains('motion-paused')) return;
     const travel = reduced.matches ? 1.6 : 2;
     if (!intro.hidden) moveIntro(delta * travel);
-    moveRibbon(delta * travel);
+    scrubRibbon(y, delta);
     const progress = Math.min(1, Math.max(0, y / Math.max(1, hero.offsetHeight * .70)));
     hero.style.setProperty('--title-travel', progress.toFixed(3));
   }
