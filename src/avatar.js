@@ -6,7 +6,7 @@ const figure = stage.querySelector('.portrait');
 const button = stage.querySelector('#motion');
 const roles = [...stage.querySelectorAll('.role')];
 const clock = { seconds: 0, frame: 0, last: 0 };
-let introVisible = Boolean(document.querySelector('.entry-screen'));
+let introVisible = Boolean(document.querySelector('.entry-screen:not([hidden])'));
 let running = true;
 let onScreen = true;
 let renderPortrait;

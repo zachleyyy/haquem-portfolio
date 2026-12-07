@@ -5,17 +5,11 @@
   z-index: 100;
   overflow: hidden;
   isolation: isolate;
-  background: #eae4f1;
+  background: radial-gradient(ellipse at center, #f5ebff, #e5d6f4 72%);
   color: #171219;
   font-family: "Space Grotesk", "Segoe UI", sans-serif;
 }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not(:has(:target)) .entry-screen {
-    display: grid;
-    place-items: center;
-    animation: entry-lift 490ms cubic-bezier(.76,0,.24,1) 1700ms forwards;
-  }
-}
+.entry-screen:not([hidden]) {display:grid;place-items:center}
 .entry-signature, .entry-skip {position:absolute;top:clamp(18px,3.6vh,38px)}
 .entry-signature {left:clamp(20px,3vw,58px);font-size:19px;font-weight:700;letter-spacing:-.07em}
 .entry-signature b {color:#7335aa}
@@ -33,7 +27,7 @@
 .entry-track {
   position:absolute;top:50%;left:0;display:flex;width:max-content;
   font-size:clamp(58px,6.1vw,144px);font-weight:700;letter-spacing:-.055em;line-height:1;
-  white-space:nowrap;text-transform:uppercase;animation:entry-scroll 12s linear infinite;
+  white-space:nowrap;text-transform:uppercase;animation:entry-scroll 8s linear infinite;
 }
 .entry-track span {flex:none;padding-right:.22em}
 .entry-pill {
@@ -45,6 +39,9 @@
   font-size:clamp(16px,1.6vw,29px);line-height:1;text-transform:uppercase;font-weight:600;
 }
 .entry-percent {width:4.3ch;text-align:right;color:#c7b7d3;font-weight:450;font-variant-numeric:tabular-nums}
-@keyframes entry-lift {from{transform:translateY(0)}to{transform:translateY(-101%);visibility:hidden}}
 @keyframes entry-scroll {from{transform:translate(-4%,-50%)}to{transform:translate(-54%,-50%)}}
 @keyframes entry-signal {from{transform:scaleY(.32)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion: reduce) {
+  .entry-track,.entry-signal i {animation:none}
+  .entry-track {transform:translate(-4%,-50%)}
+}

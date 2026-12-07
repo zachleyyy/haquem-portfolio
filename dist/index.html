@@ -4,14 +4,15 @@
   <meta charset="utf-8"><meta name="theme-color" content="#09090b"><link rel="stylesheet" href="theme.css">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Haquem Amaney’s data engineering portfolio. Explore Python and SQL pipelines, Power BI models and automation projects built in Ipoh, Malaysia.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Haquem Amaney · Data engineering portfolio</title>
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="intro.css"><script src="intro.js" defer></script>
   <script src="portfolio.js" defer></script>
-<meta property="og:type" content="website"><meta property="og:title" content="Haquem Amaney | Data Engineering Portfolio"><meta property="og:description" content="Explore working Python and SQL examples, Power BI models, and Haquem Amaney’s public résumé."><meta property="og:url" content="https://haquemamaney.vercel.app/"><meta property="og:image" content="https://haquemamaney.vercel.app/assets/portfolio-preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="project-chat.css"><script src="project-chat.js" defer></script><script defer src="avatar.js"></script></head>
-<body>
-<div class="entry-screen" aria-label="Portfolio introduction" role="region">
+  <script src="sections.js" defer></script>
+<meta property="og:type" content="website"><meta property="og:title" content="Haquem Amaney | Data Engineering Portfolio"><meta property="og:description" content="Explore working Python and SQL examples, Power BI models, and Haquem Amaney’s public résumé."><meta property="og:url" content="https://haquemamaney.vercel.app/"><meta property="og:image" content="https://haquemamaney.vercel.app/assets/portfolio-preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sections.css"><link rel="stylesheet" href="project-chat.css"><script src="project-chat.js" defer></script><script defer src="avatar.js"></script></head>
+<body id="top">
+<div class="entry-screen" aria-label="Portfolio introduction" role="region" hidden>
   <span class="entry-signature" aria-hidden="true">HA<b>.</b></span>
   <div class="entry-track" aria-hidden="true"><span>Data engineering · HR analytics · Automation · </span><span>Data engineering · HR analytics · Automation · </span></div>
   <div class="entry-pill" aria-hidden="true"><span>Opening</span><span class="entry-percent">0%</span></div>
@@ -20,9 +21,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <nav aria-label="Main">
-    <a class="initials" href="#main" aria-label="Haquem Amaney, home">HA<span>.</span></a>
-    <a class="header-resume" href="assets/Haquem-Amaney-Resume.pdf" download>Download résumé</a>
-    <div class="nav-items"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+    <a class="initials" href="#top" aria-label="Haquem Amaney, home">HA<span>.</span></a>
+    <div class="nav-items"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+    <a class="header-resume" href="assets/Haquem-Amaney-Resume.pdf" download>Résumé ↓</a>
   </nav>
 </header>
 <main id="main">
@@ -47,8 +48,33 @@
     <a href="https://github.com/zachleyyy" aria-label="GitHub"><img src="assets/icons/github-logo.svg" width="29" height="29" alt=""></a>
     <a href="https://www.linkedin.com/in/haquemamaney/" aria-label="LinkedIn"><img src="assets/icons/linkedin-logo.svg" width="29" height="29" alt=""></a>
   </div>
+  <button type="button" class="replay-intro" hidden>Replay intro</button>
   <button id="motion" class="stage-motion" type="button" aria-label="Pause animations" title="Pause animations" hidden><img src="assets/icons/pause.svg" width="16" height="16" alt=""><span>Pause motion</span></button>
 </section>
+<section class="frame section profile" id="about" aria-labelledby="about-heading">
+  <div class="profile-copy">
+    <p class="kicker">About me</p>
+    <h2 id="about-heading">From operational data<br>to <span>answers people can use.</span></h2>
+    <p>I’m Haquem, an HR analyst in Ipoh with a background in data engineering and a degree in Intelligent Systems Engineering from UiTM.</p>
+    <p>I use Python and SQL to reconcile records and trace exceptions back to their source. I build Power BI and Excel reports so teams can use that data in their day-to-day work.</p>
+    <div class="profile-actions"><a class="view-work" href="#experience">Explore my experience ↓</a><a href="assets/Haquem-Amaney-Resume.pdf" download>Download résumé ↓</a></div>
+  </div>
+  <figure class="profile-photo">
+    <img src="assets/haquem-graduation.webp" alt="Haquem in a black suit holding his graduation folder" width="810" height="540" loading="lazy">
+    <figcaption><strong>Universiti Teknologi MARA</strong><span>Intelligent Systems Engineering</span></figcaption>
+  </figure>
+</section>
+<section id="skills" class="skill-region" aria-labelledby="skills-heading">
+  <div class="frame section">
+    <div class="section-title"><h2 id="skills-heading">What I do<span>.</span></h2></div>
+    <div class="skill-grid">
+      <article><h3>Build data pipelines</h3><p>Validate incoming records, remove duplicates, and preserve a trace from the output back to the source.</p><p class="stack">Python · SQL · SQLite</p><a href="measurement-quality-pipeline.html">Measurement quality pipeline ↗</a></article>
+      <article><h3>Model workforce data</h3><p>Bring staffing, employee movements, and attrition into reporting models that can answer different workforce questions.</p><p class="stack">Power BI · DAX · Power Query</p><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Workforce reporting models ↗</a></article>
+      <article><h3>Automate checks and handoffs</h3><p>Apply approved spreadsheet changes, flag conflicts for review, and make the same checks repeatable.</p><p class="stack">Python · Excel · openpyxl</p><a href="workbook-category-reconciler.html">Workbook category reconciliation ↗</a></article>
+    </div>
+  </div>
+</section>
+
 <section class="frame section" id="work"><div class="section-title"><h2>Selected work<span>.</span></h2><a href="https://github.com/zachleyyy">GitHub profile ↗</a></div>
 <div id="filters" class="controls" aria-label="Filter projects" hidden><button aria-pressed="true" data-filter="all">All projects</button><button aria-pressed="false" data-filter="pipeline">Data pipelines</button><button aria-pressed="false" data-filter="automation">Automation</button><button aria-pressed="false" data-filter="bi">Analytics</button><button aria-pressed="false" data-filter="app">Applications</button></div>
 <div class="projects">
@@ -61,6 +87,37 @@
 <section class="lab-region" id="lab"><div class="frame lab"><div><p class="kicker">Interactive demo</p><h2>Inside the<br>data lab<span>.</span></h2><p>Five rows arrive from one machine. A reading of 99 looks wrong, but throwing it away would hide a real exception. Inspect each decision from the measurement pipeline.</p><a href="assets/measurement-quality-pipeline-example.html">Open the full sample report ↗</a></div><div class="console"><div class="console-bar"><span class="lights" aria-hidden="true">● ● ●</span> measurement review</div><div class="console-body"><div class="controls" id="views" aria-label="Choose records to inspect" hidden><button data-view="input" aria-pressed="true">Input</button><button data-view="retained" aria-pressed="false">Retained</button><button data-view="review" aria-pressed="false">Review events</button></div><table><caption id="lab-caption" aria-live="polite">Input · 5 synthetic source rows</caption><thead><tr><th>Line</th><th>Value</th><th>Decision</th></tr></thead><tbody>
 <tr data-state="kept"><td>02</td><td>10</td><td>Retain</td></tr><tr data-state="duplicate"><td>03</td><td>10</td><td>Remove duplicate</td></tr><tr data-state="outlier"><td>04</td><td>99</td><td>Retain & flag</td></tr><tr data-state="missing"><td>05</td><td>—</td><td>Quarantine</td></tr><tr data-state="kept"><td>06</td><td>9</td><td>Retain</td></tr>
 </tbody></table></div></div></div></section>
-<section class="frame section" id="about"><div class="section-title"><h2>Experience<span>.</span></h2><a href="assets/Haquem-Amaney-Resume.pdf">Read my résumé ↗</a></div><div class="experience"><div><p>I work where databases meet day-to-day operations. I studied Intelligent Systems Engineering at UiTM and now work on analytics and process automation in Ipoh.</p><img class="graduation-photo" src="assets/haquem-graduation.webp" alt="Haquem at his UiTM graduation" width="810" height="540" loading="lazy"></div><dl><dt>Mar 2026 – present</dt><dd><strong>HR Analyst</strong>Coherent Corp. · Analytics & process automation</dd><dt>Oct 2025 – Mar 2026</dt><dd><strong>Data Engineer</strong>Examedia Solutions</dd><dt>Mar – Jun 2024</dt><dd><strong>Data Analyst Intern</strong>Coherent Corp.</dd><dt>Sep 2021 – Feb 2022</dt><dd><strong>Web Developer Intern</strong>Azam Gemilang Group</dd></dl></div></section>
-</main><footer id="contact"><div class="frame foot"><div><p class="kicker">Contact</p><h2>Get in touch<span>.</span></h2></div><div><a href="https://www.linkedin.com/in/haquemamaney/">LinkedIn ↗</a><a href="https://github.com/zachleyyy">GitHub ↗</a><a href="assets/Haquem-Amaney-Resume.pdf" download>Download public résumé ↓</a></div></div></footer>
+<section class="frame section career" id="experience" aria-labelledby="career-heading">
+  <div class="section-title"><h2 id="career-heading">Career timeline<span>.</span></h2><a href="assets/Haquem-Amaney-Resume.pdf" download>Download résumé ↓</a></div>
+  <ol class="timeline">
+    <li><p class="career-date"><time datetime="2026-03">Mar 2026</time> – present</p><div><h3>HR Analyst</h3><p class="career-org">Coherent Corp. · Ipoh</p><p>Built a Python and SQLite attendance pipeline with quarterly summaries and exception tracking. Developed Power BI models for headcount, staffing, and attrition.</p></div></li>
+    <li><p class="career-date"><time datetime="2025-10">Oct 2025</time> – <time datetime="2026-03">Mar 2026</time></p><div><h3>Data Engineer</h3><p class="career-org">Examedia Solutions · Ipoh</p><p>Supported production databases, investigated integration timeouts, and automated recurring health checks with Bash.</p></div></li>
+    <li><p class="career-date"><time datetime="2024-03">Mar</time> – <time datetime="2024-06">Jun 2024</time></p><div><h3>Data Analyst Intern</h3><p class="career-org">Coherent Corp. · Ipoh</p><p>Used SQL and Power BI to report on engineering downtime, yield, and defects. Prepared trend analysis and PivotTables in Excel.</p></div></li>
+    <li><p class="career-date"><time datetime="2021-09">Sep 2021</time> – <time datetime="2022-02">Feb 2022</time></p><div><h3>Web Developer Intern</h3><p class="career-org">Azam Gemilang Group · Ipoh</p><p>Built a supervisor website using PHP, JavaScript, and Bootstrap, and worked on WordPress customization.</p></div></li>
+  </ol>
+</section>
+<section class="repo-region" id="github" aria-labelledby="github-heading">
+  <div class="frame section">
+    <div class="section-title"><h2 id="github-heading">On GitHub<span>.</span></h2><a href="https://github.com/zachleyyy">Browse @zachleyyy ↗</a></div>
+    <p class="repo-status" id="repo-status">Selected public repositories.</p>
+    <dl class="repo-stats" hidden>
+      <div><dt>Public repositories</dt><dd id="repo-total"></dd></div>
+      <div><dt>Most-used primary language</dt><dd id="repo-language"></dd></div>
+    </dl>
+    <div class="repo-grid">
+      <article data-repo="haquem-portfolio"><h3><a href="https://github.com/zachleyyy/haquem-portfolio">Portfolio website ↗</a></h3><p>Interactive 3D portrait, project case studies, and a guide to my work.</p><p class="repo-meta">JavaScript</p></article>
+      <article data-repo="measurement-quality-pipeline"><h3><a href="https://github.com/zachleyyy/measurement-quality-pipeline">Measurement quality pipeline ↗</a></h3><p>Traceable CSV-to-SQLite pipeline with validation and an exception report.</p><p class="repo-meta">Python</p></article>
+      <article data-repo="powerbi-workforce-demos"><h3><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Power BI workforce demos ↗</a></h3><p>Synthetic workforce models for staffing, movement, and attrition.</p><p class="repo-meta">Power BI</p></article>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="contact" class="contact-footer">
+  <div class="frame footer-main">
+    <div><p class="kicker">Contact</p><h2>Let’s connect<span>.</span></h2><p class="footer-copy">For conversations about data engineering, workforce analytics, or automation, message me on LinkedIn.</p><a class="view-work" href="https://www.linkedin.com/in/haquemamaney/">Message me on LinkedIn ↗</a></div>
+    <div class="footer-links"><h3>Find me</h3><a href="https://github.com/zachleyyy">GitHub ↗</a><a href="#github">Repository activity ↓</a><a href="assets/Haquem-Amaney-Resume.pdf" download>Public résumé ↓</a></div>
+    <div class="footer-location"><h3>Based in</h3><p>Ipoh, Malaysia</p></div>
+  </div>
+  <div class="frame footer-end"><span>© 2026 Haquem Amaney</span><a href="#top">Back to top ↑</a></div>
+</footer>
 </body></html>
