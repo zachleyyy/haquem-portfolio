@@ -1,0 +1,50 @@
+.entry-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  isolation: isolate;
+  background: #eae4f1;
+  color: #171219;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(:has(:target)) .entry-screen {
+    display: grid;
+    place-items: center;
+    animation: entry-lift 490ms cubic-bezier(.76,0,.24,1) 1700ms forwards;
+  }
+}
+.entry-signature, .entry-skip {position:absolute;top:clamp(18px,3.6vh,38px)}
+.entry-signature {left:clamp(20px,3vw,58px);font-size:19px;font-weight:700;letter-spacing:-.07em}
+.entry-signature b {color:#7335aa}
+.entry-skip {
+  right:clamp(20px,3vw,58px);display:flex;gap:12px;align-items:center;
+  border:0;background:transparent;color:inherit;line-height:1.2;
+  font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:8px;
+}
+.entry-skip:focus-visible {outline:2px solid #7335aa;outline-offset:3px}
+.entry-signal {display:flex;align-items:center;gap:3px;height:19px}
+.entry-signal i {width:3px;height:15px;background:currentColor;animation:entry-signal .52s ease-in-out infinite alternate}
+.entry-signal i:nth-child(2) {background:#9349db;animation-delay:-.33s}
+.entry-signal i:nth-child(3) {animation-delay:-.15s}
+.entry-signal i:nth-child(4) {animation-delay:-.42s}
+.entry-track {
+  position:absolute;top:50%;left:0;display:flex;width:max-content;
+  font-size:clamp(58px,6.1vw,144px);font-weight:700;letter-spacing:-.055em;line-height:1;
+  white-space:nowrap;text-transform:uppercase;animation:entry-scroll 12s linear infinite;
+}
+.entry-track span {flex:none;padding-right:.22em}
+.entry-pill {
+  position:relative;display:flex;align-items:baseline;justify-content:center;gap:clamp(16px,2vw,34px);
+  border:1px solid transparent;border-radius:100px;padding:clamp(17px,2.35vw,34px) clamp(25px,3.25vw,62px);
+  color:#faf6ff;background:linear-gradient(#0a090c,#0a090c) padding-box,
+    linear-gradient(125deg,#b369ff 0%,#7138a3 18%,#17121c 45%,#17121c 78%,#a966e0 100%) border-box;
+  box-shadow:0 9px 21px #21132d35,inset 1px 1px 4px #a566e33d;
+  font-size:clamp(16px,1.6vw,29px);line-height:1;text-transform:uppercase;font-weight:600;
+}
+.entry-percent {width:4.3ch;text-align:right;color:#c7b7d3;font-weight:450;font-variant-numeric:tabular-nums}
+@keyframes entry-lift {from{transform:translateY(0)}to{transform:translateY(-101%);visibility:hidden}}
+@keyframes entry-scroll {from{transform:translate(-4%,-50%)}to{transform:translate(-54%,-50%)}}
+@keyframes entry-signal {from{transform:scaleY(.32)}to{transform:scaleY(1)}}

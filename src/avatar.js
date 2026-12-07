@@ -6,6 +6,7 @@ const figure = stage.querySelector('.portrait');
 const button = stage.querySelector('#motion');
 const roles = [...stage.querySelectorAll('.role')];
 const clock = { seconds: 0, frame: 0, last: 0 };
+let introVisible = Boolean(document.querySelector('.entry-screen'));
 let running = true;
 let onScreen = true;
 let renderPortrait;
@@ -52,7 +53,7 @@ function updateTitles() {
 }
 function tick(time) {
   clock.frame = 0;
-  if (!running || !onScreen || document.hidden) return;
+  if (introVisible || !running || !onScreen || document.hidden) return;
   if (clock.last) clock.seconds += Math.min((time-clock.last)/1000,.12);
   clock.last = time;
   updateTitles();
@@ -89,8 +90,20 @@ window.addEventListener('pointermove', event => {
 window.addEventListener('pointerout',e=>{if(!e.relatedTarget){pointer.x=0;pointer.y=0;}});
 new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;refresh();}).observe(stage);
 document.addEventListener('visibilitychange',refresh);
-nameLines.forEach(line=>animateLine(line));
-animateLine(roles[0]);
+function revealTitles() {
+  nameLines.forEach(line=>animateLine(line));
+  animateLine(roles[roleIndex]);
+  nextRole = clock.seconds + 3.8;
+}
+if (introVisible) {
+  document.addEventListener('portfolio:intro-end', () => {
+    introVisible = false;
+    revealTitles();
+    refresh();
+  }, {once:true});
+} else {
+  revealTitles();
+}
 refresh();
 
 const canvas=figure.querySelector('canvas');
@@ -107,19 +120,26 @@ async function showTurntable(){
     figure.classList.add('ready');
   } catch { /* Keep the accessible portrait poster if neither renderer is available. */ }
 }
-try {
-  const character=createCharacter(canvas);
-  renderPortrait=t=>character.render(poseAt(t,pointer));
-  function resize(){
-    character.resize();
-    renderPortrait?.(clock.seconds);
+function prepareCharacter() {
+  try {
+    const character=createCharacter(canvas);
+    renderPortrait=t=>character.render(poseAt(t,pointer));
+    function resize(){
+      character.resize();
+      renderPortrait?.(clock.seconds);
+    }
+    resize();
+    const observer=new ResizeObserver(resize);observer.observe(figure);
+    figure.classList.add('ready');
+    canvas.addEventListener('webglcontextlost',()=>{
+      observer.disconnect();showTurntable();
+    });
+  } catch {
+    showTurntable();
   }
-  resize();
-  const observer=new ResizeObserver(resize);observer.observe(figure);
-  figure.classList.add('ready');
-  canvas.addEventListener('webglcontextlost',()=>{
-    observer.disconnect();showTurntable();
-  });
-} catch {
-  showTurntable();
+}
+if (introVisible) {
+  document.addEventListener("portfolio:intro-end", prepareCharacter, {once:true});
+} else {
+  prepareCharacter();
 }
