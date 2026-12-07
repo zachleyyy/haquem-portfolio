@@ -229,19 +229,25 @@ function makeMouth(head){
     smile=s;surprise=o;opening.update();toothBand.update();lowerLip.update();
   };
 }
-export function createCharacter(canvas){
+export function createStudio(canvas){
   const renderer=new WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
   renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;
-  const scene=new Scene(),camera=new OrthographicCamera(-1.98,1.98,1.98,-1.98,.1,20);
-  camera.position.set(0,.035,7);camera.lookAt(0,.015,0);
+  const scene=new Scene();
   scene.add(new HemisphereLight(0xfff2df,0xc4b2c4,1.35),new AmbientLight(0xffffff,.27));
   function lamp(color,intensity,position){
     const light=new DirectionalLight(color,intensity);light.position.set(...position);scene.add(light);
   }
   lamp(0xffe1c3,2.7,[-3,4,5]);lamp(0xd5d4f3,1.15,[3,1,3]);lamp(0xb648ff,4.3,[3,1,-2]);lamp(0x9250e9,2.5,[-2,1,-1]);
-  makeSuit(scene);
-  const neck=new Group();neck.position.set(0,-.86,-.03);scene.add(neck);
+  return {renderer,scene};
+}
+
+export function createPortraitRig(parent,shoulderWidth=1){
+  const body=new Group();
+  body.scale.x=shoulderWidth;
+  parent.add(body);
+  makeSuit(body);
+  const neck=new Group();neck.position.set(0,-.86,-.03);parent.add(neck);
   const head=new Group();head.position.set(0,.86,.03);neck.add(head);
   solid(head,skin,face,true);
   for(const side of [-1,1]){
@@ -251,10 +257,20 @@ export function createCharacter(canvas){
     oval(ear,skin,[side*.045,-.008,.144],[.057,.104,.036]);
   }
   makeHair(head);const eyes=makeEyes(head),mouth=makeMouth(head);glasses(head);
-  function render({yaw,pitch,roll,blink,smile,curious,surprise,gazeX,gazeY}){
+  return ({yaw,pitch,roll,blink,smile,curious,surprise,gazeX,gazeY})=>{
     neck.rotation.set(pitch,yaw,roll,'YXZ');
     for(const eye of eyes)eye(blink,smile,curious,surprise,gazeX,gazeY);
     mouth(smile,surprise);
+  };
+}
+
+export function createCharacter(canvas){
+  const {renderer,scene}=createStudio(canvas);
+  const pose=createPortraitRig(scene);
+  const camera=new OrthographicCamera(-1.98,1.98,1.98,-1.98,.1,20);
+  camera.position.set(0,.035,7);camera.lookAt(0,.015,0);
+  function render(expression){
+    pose(expression);
     renderer.render(scene,camera);
   }
   return {render,resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);}};

@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="intro.css"><script src="intro.js" defer></script>
   <script src="portfolio.js" defer></script>
   <script src="sections.js" defer></script>
-<meta property="og:type" content="website"><meta property="og:title" content="Haquem Amaney | Data Engineering Portfolio"><meta property="og:description" content="Explore working Python and SQL examples, Power BI models, and Haquem Amaney’s public résumé."><meta property="og:url" content="https://haquemamaney.vercel.app/"><meta property="og:image" content="https://haquemamaney.vercel.app/assets/portfolio-preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sections.css"><link rel="stylesheet" href="project-chat.css"><script src="project-chat.js" defer></script><script defer src="avatar.js"></script></head>
+<meta property="og:type" content="website"><meta property="og:title" content="Haquem Amaney | Data Engineering Portfolio"><meta property="og:description" content="Explore working Python and SQL examples, Power BI models, and Haquem Amaney’s public résumé."><meta property="og:url" content="https://haquemamaney.vercel.app/"><meta property="og:image" content="https://haquemamaney.vercel.app/assets/portfolio-preview.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="sections.css"><link rel="stylesheet" href="scroll-scenes.css"><link rel="stylesheet" href="project-chat.css"><script src="project-chat.js" defer></script><script defer src="avatar.js"></script></head>
 <body id="top">
+<div class="scroll-light" aria-hidden="true"></div>
+<div class="reading-progress" aria-hidden="true"><span></span></div>
 <div class="entry-screen" aria-label="Portfolio introduction" role="region" hidden>
   <span class="entry-signature" aria-hidden="true">HA<b>.</b></span>
   <div class="entry-track" aria-hidden="true"><span>Data engineering · HR analytics · Automation · </span><span>Data engineering · HR analytics · Automation · </span></div>
@@ -67,10 +69,18 @@
 <section id="skills" class="skill-region" aria-labelledby="skills-heading">
   <div class="frame section">
     <div class="section-title"><h2 id="skills-heading">What I do<span>.</span></h2></div>
-    <div class="skill-grid">
-      <article><h3>Build data pipelines</h3><p>Validate incoming records, remove duplicates, and preserve a trace from the output back to the source.</p><p class="stack">Python · SQL · SQLite</p><a href="measurement-quality-pipeline.html">Measurement quality pipeline ↗</a></article>
-      <article><h3>Model workforce data</h3><p>Bring staffing, employee movements, and attrition into reporting models that can answer different workforce questions.</p><p class="stack">Power BI · DAX · Power Query</p><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Workforce reporting models ↗</a></article>
-      <article><h3>Automate checks and handoffs</h3><p>Apply approved spreadsheet changes, flag conflicts for review, and make the same checks repeatable.</p><p class="stack">Python · Excel · openpyxl</p><a href="workbook-category-reconciler.html">Workbook category reconciliation ↗</a></article>
+    <div class="workshop-layout">
+      <div class="workshop-visual">
+        <figure class="workshop-stage" aria-label="Haquem’s cartoon in glasses and a black suit, working at a violet-lit desk">
+          <img src="assets/haquem-at-desk.webp" alt="" width="864" height="800" loading="lazy">
+          <canvas id="workshop-canvas" aria-hidden="true"></canvas>
+        </figure>
+      </div>
+      <div class="skill-grid">
+        <article><h3>Build data pipelines</h3><p>Validate incoming records, remove duplicates, and preserve a trace from the output back to the source.</p><p class="stack">Python · SQL · SQLite</p><a href="measurement-quality-pipeline.html">Measurement quality pipeline ↗</a></article>
+        <article><h3>Model workforce data</h3><p>Bring staffing, employee movements, and attrition into reporting models that can answer different workforce questions.</p><p class="stack">Power BI · DAX · Power Query</p><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Workforce reporting models ↗</a></article>
+        <article><h3>Automate checks and handoffs</h3><p>Apply approved spreadsheet changes, flag conflicts for review, and make the same checks repeatable.</p><p class="stack">Python · Excel · openpyxl</p><a href="workbook-category-reconciler.html">Workbook category reconciliation ↗</a></article>
+      </div>
     </div>
   </div>
 </section>

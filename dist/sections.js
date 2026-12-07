@@ -3,9 +3,35 @@ const sectionLinks = [...document.querySelectorAll('.nav-items a')].map(link => 
 }));
 const nav = document.querySelector('.masthead');
 
+const page=document.documentElement;
+const timeline=document.querySelector('.timeline');
+const stops=[
+  ['.portrait-stage',[23,18,31]],['#about',[27,20,37]],['#skills',[51,26,66]],
+  ['#work',[23,19,30]],['#lab',[36,23,49]],['#experience',[49,26,70]],
+  ['#github',[25,22,35]],['#contact',[43,24,53]]
+].map(([selector,color])=>({element:document.querySelector(selector),color}));
+const clamp=value=>Math.max(0,Math.min(1,value));
+
+function updateScrollScene(){
+  const max=page.scrollHeight-window.innerHeight;
+  page.style.setProperty('--page-progress',max>0?clamp(window.scrollY/max):0);
+  const focus=window.innerHeight*.47;
+  const positions=stops.map(({element})=>element.getBoundingClientRect().top);
+  const next=positions.findIndex(position=>position>focus);
+  const right=next<0?positions.length-1:next;
+  const left=Math.max(0,right-1);
+  const progress=left===right?0:clamp((focus-positions[left])/Math.max(1,positions[right]-positions[left]));
+  const mix=progress*progress*(3-2*progress);
+  const color=stops[left].color.map((channel,index)=>channel+(stops[right].color[index]-channel)*mix);
+  page.style.setProperty('--ambient-light',color.map(channel=>channel.toFixed(2)).join(' '));
+  const bounds=timeline.getBoundingClientRect();
+  timeline.style.setProperty('--career-progress',clamp((focus-bounds.top)/Math.max(1,bounds.height)));
+}
+
 let navFrame;
 function updateNavigation() {
   navFrame = undefined;
+  updateScrollScene();
   const threshold = nav.offsetHeight + 36;
   const candidates = sectionLinks.filter(({section})=>section.getBoundingClientRect().top <= threshold);
   const nearBottom = window.scrollY > 0 && document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 8;
@@ -21,6 +47,7 @@ function scheduleNavigationUpdate() {
 window.addEventListener('scroll',scheduleNavigationUpdate,{passive:true});
 window.addEventListener('resize',scheduleNavigationUpdate);
 window.addEventListener('load',scheduleNavigationUpdate);
+new ResizeObserver(scheduleNavigationUpdate).observe(document.body);
 scheduleNavigationUpdate();
 
 const githubSection = document.querySelector('#github');

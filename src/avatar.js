@@ -1,3 +1,4 @@
+import { startWorkshop } from './workshop.js';
 import { createCharacter } from './character.js';
 import { createPerformance, loadTurntable } from './performance.js';
 
@@ -143,3 +144,5 @@ if (introVisible) {
 } else {
   prepareCharacter();
 }
+
+startWorkshop();

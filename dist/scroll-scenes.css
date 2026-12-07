@@ -1,0 +1,62 @@
+.reading-progress {
+  position:fixed;inset:0 0 auto;height:3px;z-index:11;pointer-events:none;
+  background:#aa83d32e;
+}
+.reading-progress span {
+  display:block;width:100%;height:100%;transform:scaleX(var(--page-progress,0));transform-origin:left;
+  background:linear-gradient(90deg,#7440c4,#bc80ff 68%,#f0d8ff);
+  box-shadow:0 0 11px #b676ffbd;
+}
+#top {background:var(--canvas)}
+.scroll-light {
+  position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(ellipse at 22% 64%,rgb(var(--ambient-light,23 18 31) / .88), transparent 66%),
+    radial-gradient(ellipse at 89% 11%,rgb(var(--ambient-light,23 18 31) / .45), transparent 57%),
+    var(--canvas);
+}
+#top {isolation:isolate}
+#top .skill-region,#top .lab-region,#top .repo-region,#top .contact-footer {background:transparent;border-color:transparent}
+#top .portrait-stage {
+  background:
+    radial-gradient(ellipse at 51% 97%,#55366d 0%,#33263f 14%,transparent 47%),
+    radial-gradient(ellipse at 5% 0%,#242429 0%,transparent 39%);
+}
+.workshop-layout {display:grid;grid-template-columns:1.22fr .9fr;align-items:start;gap:clamp(28px,5.6vw,86px)}
+.workshop-visual {
+  position:sticky;top:calc(var(--nav-height) + 20px);min-width:0;
+}
+.workshop-stage {
+  position:relative;margin:0;aspect-ratio:1.08;
+}
+.workshop-stage::before {
+  content:"";position:absolute;inset:13% -5% -4%;pointer-events:none;
+  background:radial-gradient(ellipse 48% 43% at 54% 56%,#9a51e450 0%,#5d308145 38%,transparent 100%);
+}
+.workshop-stage img,.workshop-stage canvas {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.workshop-stage:not(.ready) canvas {visibility:hidden}
+.workshop-stage.ready img {visibility:hidden}
+.workshop-layout .skill-grid {grid-template-columns:1fr;gap:15px}
+.workshop-layout .skill-grid article {
+  min-height:192px;padding:25px 27px;
+  background:linear-gradient(130deg,#1a1322e8,#101014ed);border:1px solid #544461;border-left:2px solid #925bcc;
+}
+.workshop-layout .skill-grid h3 {font-size:clamp(22px,2.5vw,31px)}
+.workshop-layout .skill-grid p:not(.stack) {margin:10px 0 14px}
+.timeline {position:relative;background:linear-gradient(#593674,#593674) 6px 0/2px 100% no-repeat}
+.timeline li {border-left-color:transparent}
+.timeline::before {
+  position:absolute;content:"";top:0;bottom:0;left:6px;width:2px;transform-origin:top;
+  transform:scaleY(var(--career-progress,0));
+  background:linear-gradient(#6d3cac,#ca89ff);
+  box-shadow:0 0 10px #bd86ff9e;
+}
+@media (max-width:740px) {
+  .workshop-layout {grid-template-columns:1fr;gap:14px}
+  .workshop-visual {position:relative;top:auto}
+  .workshop-stage {width:min(100%,480px);margin:auto}
+  .workshop-layout .skill-grid article {min-height:0;padding:20px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .reading-progress span,.timeline::before {box-shadow:none}
+}
