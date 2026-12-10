@@ -31,6 +31,7 @@
     const s=q.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     if(/resume|\bcv\b/.test(s))return ['The public résumé covers Haquem’s roles, education and four selected technical projects.',[['Download résumé (PDF)','assets/Haquem-Amaney-Resume.pdf']]];
     if(/contact|linkedin|reach|hire/.test(s))return ['You can reach Haquem through LinkedIn.',[['LinkedIn profile','https://www.linkedin.com/in/haquemamaney/']]];
+    if(/\bmbot\b|technologist|credential/.test(s))return ['Haquem is registered as a Graduate Technologist with the Malaysia Board of Technologists (MBOT).',[['MBOT Graduate Technologist registration','https://www.mbot.org.my/registration/graduate-technologists']]];
     const named=projects.filter(p=>p.tags.test(s));
     const tools=/tech|stack|built with|language|tools|framework/.test(s);
     if(named.length>1)return [named.map(p=>p.name+' uses '+p.stack+'. '+p.summary).join('\n\n'),named.map(p=>[p.name,p.caseStudy?p.slug+'.html':root+p.slug])];
