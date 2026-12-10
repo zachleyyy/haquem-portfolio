@@ -64,7 +64,7 @@
   <div class="profile-copy">
     <h2 class="kicker" id="about-heading">About me</h2>
     <p class="bio">I’m Haquem, an HR analyst in Ipoh. I studied Intelligent Systems Engineering at UiTM. Today I use Python and SQL to reconcile records, trace exceptions and build Power BI reports that help teams understand their workforce.</p>
-    <div class="profile-links"><a href="#work"><strong>5</strong>Featured projects</a><a href="#experience"><strong>4</strong>Professional roles</a><a href="https://github.com/zachleyyy/powerbi-workforce-demos"><strong>3</strong>Workforce models</a></div>
+    <div class="profile-links"><a href="#work"><strong>6</strong>Featured projects</a><a href="#experience"><strong>4</strong>Professional roles</a><a href="https://github.com/zachleyyy/powerbi-workforce-demos"><strong>3</strong>Workforce models</a></div>
   </div>
 
 </section>
@@ -81,7 +81,7 @@
       </div>
       <div class="skill-grid">
           <article><img src="assets/icons/database.svg" width="24" height="24" alt=""><h3><a href="measurement-quality-pipeline.html">Data pipelines</a></h3><p>Trace each CSV reading through validation and into SQLite.</p><div class="skill-tools"><span>Python</span><span>SQL</span><span>SQLite</span></div></article>
-          <article><img src="assets/icons/chart-bar.svg" width="24" height="24" alt=""><h3><a href="https://github.com/zachleyyy/powerbi-workforce-demos">Workforce analytics</a></h3><p>Model staffing, movement and attrition in Power BI.</p><div class="skill-tools"><span>Power BI</span><span>DAX</span></div></article>
+          <article><img src="assets/icons/chart-bar.svg" width="24" height="24" alt=""><h3><a href="workforce-analytics.html">Workforce analytics</a></h3><p>Reconcile headcount and share one Power BI model across five reports.</p><div class="skill-tools"><span>Power BI</span><span>DAX</span></div></article>
           <article><img src="assets/icons/table.svg" width="24" height="24" alt=""><h3><a href="workbook-category-reconciler.html">Workbook automation</a></h3><p>Apply approved edits and verify the rest of a workbook byte for byte.</p><div class="skill-tools"><span>Python</span><span>openpyxl</span></div></article>
           <article><img src="assets/icons/git-pull-request.svg" width="24" height="24" alt=""><h3><a href="structured-intake-review.html">Exception review</a></h3><p>Keep conflicting versions visible for review when records disagree.</p><div class="skill-tools"><span>Python</span><span>Decimal</span></div></article>
           <article><img src="assets/icons/terminal-window.svg" width="24" height="24" alt=""><h3><a href="#experience">Database operations</a></h3><p>Investigate integration timeouts and automate recurring database health checks.</p><div class="skill-tools"><span>Bash</span><span>SQL</span></div></article>
@@ -94,7 +94,7 @@
 <section class="frame section career" id="experience" aria-labelledby="career-heading">
   <div class="section-title"><h2 id="career-heading">My career &amp;<br><span>experience</span></h2></div>
   <ol class="timeline">
-    <li><div class="career-role"><p class="career-date"><time datetime="2026-03">Mar 2026</time> – present</p><h3>HR Analyst</h3><p class="career-org">Coherent Corp. · Ipoh</p></div><p class="career-summary">Built a Python and SQLite attendance pipeline with quarterly summaries and exception tracking. Developed Power BI models for headcount, staffing, and attrition.</p></li>
+    <li><div class="career-role"><p class="career-date"><time datetime="2026-03">Mar 2026</time> – present</p><h3>HR Analyst</h3><p class="career-org">Coherent Corp. · Ipoh</p></div><p class="career-summary">Built a Python and SQLite attendance pipeline and a shared model for five Power BI reports. Reduced a Desktop refresh from about 26 to 4 minutes by moving row preparation upstream and optimizing the model.</p></li>
     <li><div class="career-role"><p class="career-date"><time datetime="2025-10">Oct 2025</time> – <time datetime="2026-03">Mar 2026</time></p><h3>Data Engineer</h3><p class="career-org">Examedia Solutions · Ipoh</p></div><p class="career-summary">Supported production databases, investigated integration timeouts, and automated recurring health checks with Bash.</p></li>
     <li><div class="career-role"><p class="career-date"><time datetime="2024-03">Mar</time> – <time datetime="2024-06">Jun 2024</time></p><h3>Data Analyst Intern</h3><p class="career-org">Coherent Corp. · Ipoh</p></div><p class="career-summary">Used SQL and Power BI to report on engineering downtime, yield, and defects. Prepared trend analysis and PivotTables in Excel.</p></li>
     <li><div class="career-role"><p class="career-date"><time datetime="2021-09">Sep 2021</time> – <time datetime="2022-02">Feb 2022</time></p><h3>Web Developer Intern</h3><p class="career-org">Azam Gemilang Group · Ipoh</p></div><p class="career-summary">Built a supervisor website using PHP, JavaScript, and Bootstrap, and worked on WordPress customization.</p></li>
@@ -104,6 +104,16 @@
 <div id="filters" class="controls" aria-label="Filter projects" hidden><button aria-pressed="true" data-filter="all">All projects</button><button aria-pressed="false" data-filter="pipeline">Data pipelines</button><button aria-pressed="false" data-filter="automation">Automation</button><button aria-pressed="false" data-filter="bi">Analytics</button><button aria-pressed="false" data-filter="app">Applications</button></div>
 <div class="showcase" role="region" aria-label="Project showcase">
 <div class="projects">
+<article class="project" data-category="bi">
+  <div class="project-story">
+    <div class="project-label">Workforce analytics</div>
+    <div class="project-info"><h3><a href="workforce-analytics.html">Workforce analytics and reconciliation</a></h3>
+      <p>Five Power BI reports share one model. Explore how conflicting roster records become a reconciled headcount or a review item.</p><small>Power BI · Power Query · DAX · Python</small></div>
+    <div class="project-actions"><a href="workforce-analytics.html">Case study →</a><a href="workforce-analytics.html#demo">Interactive demo ↗</a></div>
+  </div>
+  <div class="project-art"><div class="project-diagram"><span>Roster snapshots</span><span>Attendance evidence</span><span>Disagreement review</span><strong>Reconciled headcount</strong></div></div>
+</article>
+
 <article class="project" data-category="pipeline"><div class="project-story"><div class="project-label">Pipeline engineering</div><div class="project-info"><h3><a href="measurement-quality-pipeline.html">Measurement quality pipeline</a></h3><p>Trace a reading from CSV to SQLite. Follow duplicates, missing fields and out-of-range values back to their source rows.</p><small>Python · SQLite</small></div><div class="project-actions"><a href="measurement-quality-pipeline.html">Case study →</a><a href="https://github.com/zachleyyy/measurement-quality-pipeline">GitHub ↗</a></div></div><div class="project-art"><img src="assets/measurement-quality-pipeline.png" width="1280" height="1365" alt="Measurement pipeline report with recorded decisions and validation results"></div></article>
 <article class="project" data-category="automation"><div class="project-story"><div class="project-label">Workbook automation</div><div class="project-info"><h3><a href="workbook-category-reconciler.html">Workbook category reconciliation</a></h3><p>Apply a single approved cell change, hold conflicting matches for review, and verify the rest of the workbook byte for byte.</p><small>Python · Excel</small></div><div class="project-actions"><a href="workbook-category-reconciler.html">Case study →</a><a href="https://github.com/zachleyyy/workbook-category-reconciler">GitHub ↗</a></div></div><div class="project-art"><img loading="lazy" src="assets/workbook-category-reconciler.png" width="1280" height="1099" alt="Workbook reconciliation report showing approved and held changes"></div></article>
 <article class="project" data-category="pipeline"><div class="project-story"><div class="project-label">Intake validation</div><div class="project-info"><h3><a href="structured-intake-review.html">Structured intake & exception review</a></h3><p>Turn incoming messages into reviewable records while preserving decimal amounts and isolating conflicting versions.</p><small>Python · Decimal</small></div><div class="project-actions"><a href="structured-intake-review.html">Case study →</a><a href="https://github.com/zachleyyy/structured-intake-review">GitHub ↗</a></div></div><div class="project-art"><img loading="lazy" src="assets/structured-intake-review.png" width="1280" height="1251" alt="Structured intake report with accepted and quarantined records"></div></article>

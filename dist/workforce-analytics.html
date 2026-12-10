@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="How Haquem Amaney built one Power BI model for five workforce reports, with an interactive example of headcount reconciliation.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Workforce analytics and reconciliation | Haquem Amaney</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="workforce-analytics.css">
+  <script src="workforce-analytics.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap"><nav aria-label="Main">
+    <a class="brand" href="index.html">HAQUEM AMANEY <span aria-hidden="true">↗</span></a>
+    <div class="navlinks"><a href="index.html#work">Selected work</a><a href="assets/Haquem-Amaney-Resume.pdf">Résumé PDF</a></div>
+  </nav></div></header>
+  <main id="main" class="wrap">
+    <div class="casehero">
+      <a class="back" href="index.html#work">← Selected work</a>
+      <p class="eyebrow">Power BI / Power Query / DAX / Python</p>
+      <h1>Workforce analytics and reconciliation</h1>
+      <p class="intro">I built a shared Power BI semantic model for five reports across headcount, staffing, movement, attrition, attendance and work hours. The model reconciles two workforce sources and uses time records as additional evidence when they disagree.</p>
+      <a class="button" href="#demo">Try the synthetic demo ↓</a>
+    </div>
+
+    <div class="architecture">Source extracts → prepared files → Power Query and DAX model → five reports</div>
+    <div class="casegrid">
+      <section aria-labelledby="refresh">
+        <h2 id="refresh">About 26 minutes to 4</h2>
+        <p>I moved repeated row calculations into file preparation, switched repeated lookups to model relationships and reduced repeated reads in Power Query. These were observed refresh times in Power BI Desktop.</p>
+      </section>
+      <section aria-labelledby="verification">
+        <h2 id="verification">Checking the numbers</h2>
+        <p>I cross-checked report totals in Power BI Desktop against independent Python calculations. I also used beginning headcount plus joiners minus exits to check reported ending headcount.</p>
+      </section>
+    </div>
+
+    <section class="reconciliation-demo" id="demo" aria-labelledby="demo-title">
+      <p class="eyebrow">Interactive demo · fictional records</p>
+      <h2 id="demo-title">Why do two headcounts disagree?</h2>
+      <p>Compare two fictional roster snapshots. In this example, a recent shift can support an active classification when the rosters disagree. A disagreement with no recent shift stays open for review.</p>
+      <noscript><p>Enable JavaScript to try the roster filters and see the calculated counts.</p></noscript>
+      <div id="demo-controls" class="demo-controls" hidden>
+        <div class="site-choice"><label for="site">Site</label> <select id="site"><option value="all">All sites</option><option>North</option><option>South</option></select></div>
+        <label><input id="disagreements" type="checkbox"> Show roster disagreements only</label>
+      </div>
+      <dl class="demo-counts" aria-live="polite" hidden></dl>
+      <div class="demo-table" role="region" aria-label="Synthetic roster comparison" tabindex="0" hidden>
+        <table>
+          <caption>Decisions for the selected site</caption>
+          <thead><tr><th scope="col">Record</th><th scope="col">Roster A</th><th scope="col">Roster B</th><th scope="col">Recent shift</th><th scope="col">Decision</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="demo-note">The browser demo uses a simplified rule and fictional data. It illustrates the review approach separately from the Power BI reports.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><span>Haquem Amaney · Ipoh, Malaysia</span><span><a href="index.html#work">Selected work</a> · <a href="assets/Haquem-Amaney-Resume.pdf">Résumé PDF</a></span></div></footer>
+</body>
+</html>

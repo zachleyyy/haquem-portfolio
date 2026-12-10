@@ -13,12 +13,16 @@
     {name:'Workforce reporting models', slug:'powerbi-workforce-demos', tags:/workforce|dax|power\s*bi|attrition|staffing|power query/i,
       stack:'Power BI, DAX and Power Query',summary:'Three synthetic workforce models cover staffing, employee movement and attrition.',
       result:'The model definitions have been checked statically. Desktop rendering and refresh remain unverified. The repository contains the model definitions.'},
+    {name:'Workforce analytics and reconciliation', slug:'workforce-analytics', tags:/reconciled headcount|roster|reconciliation demo|five reports|refresh|workforce analytics/i,
+      stack:'Power BI, Power Query, DAX and Python',summary:'Five reports use a shared model for workforce metrics. The case study explains how source disagreements were reviewed.',
+      result:'The project notes record a Power BI Desktop refresh improvement from about 26 to 4 minutes. Try the synthetic roster example to see how disagreement review works.',caseStudy:true},
     {name:'Jom-Cha inventory manager', slug:'jom-cha-inventory-manager', tags:/jom|stock|inventory|supabase|postgres|typescript|recipe|beverage/i,
       stack:'TypeScript, Supabase and PostgreSQL',summary:'This application tracks beverage-shop stock and recipe-based ingredient movements in a shared inventory ledger.',
       result:'The repository contains the implementation. Local startup was verified. The portfolio links to the source code.'}
   ];
   let current=projects.find(p=>location.pathname.includes(p.slug));
   function sources(p) {
+    if(p.caseStudy) return [['Case study',p.slug+'.html'],['Interactive demo',p.slug+'.html#demo']];
     const links=[[p.name+' on GitHub',root+p.slug]];
     if(p.demo) links.unshift(['Case study',p.slug+'.html'],['Sample report','assets/'+p.slug+'-example.html']);
     return links;
@@ -29,10 +33,10 @@
     if(/contact|linkedin|reach|hire/.test(s))return ['You can reach Haquem through LinkedIn.',[['LinkedIn profile','https://www.linkedin.com/in/haquemamaney/']]];
     const named=projects.filter(p=>p.tags.test(s));
     const tools=/tech|stack|built with|language|tools|framework/.test(s);
-    if(named.length>1)return [named.map(p=>p.name+' uses '+p.stack+'. '+p.summary).join('\n\n'),named.map(p=>[p.name,root+p.slug])];
+    if(named.length>1)return [named.map(p=>p.name+' uses '+p.stack+'. '+p.summary).join('\n\n'),named.map(p=>[p.name,p.caseStudy?p.slug+'.html':root+p.slug])];
     const python=/python/.test(s), sql=/\bsql\b|database/.test(s);
     if(!named.length && (python || sql)){
-      const matches=python?projects.slice(0,3):[projects[0],projects[4]];
+      const matches=python?projects.slice(0,3):[projects[0],projects.find(p=>p.slug==='jom-cha-inventory-manager')];
       return [matches.map(p=>p.name+' — '+p.stack+'.').join('\n'),matches.map(p=>[p.name,root+p.slug])];
     }
     if(!named.length && /experience|career|background|studied|education|who is|about haquem/.test(s))return ['Haquem studied Intelligent Systems Engineering at UiTM. He worked as a Data Engineer at Examedia Solutions and now works as an HR Analyst at Coherent in Ipoh, focusing on analytics and process automation.',[['Experience','index.html#about']]];
@@ -43,7 +47,7 @@
       return [p.name+'\n'+(tools?'It uses '+p.stack+'. ':p.summary+' ')+p.result,sources(p)];
     }
     if(/projects?|overview|start|showcase|compare|recommend|list|\bhi\b|hello/.test(s) || tools){
-      return ['Three projects have runnable Python examples. Workforce reporting covers analytics, and Jom-Cha is an inventory application. Ask about a project by name to see its tools, results and source.',projects.map(p=>[p.name,p.demo?p.slug+'.html':root+p.slug])];
+      return ['Three projects have runnable Python examples. The workforce case study includes an interactive reconciliation demo, and Jom-Cha is an inventory application. Ask about a project by name to see its tools, results and source.',projects.map(p=>[p.name,p.demo||p.caseStudy?p.slug+'.html':root+p.slug])];
     }
     if(/github|code|repository/.test(s))return ['The public repositories are on Haquem’s GitHub profile.',[['GitHub profile',root]]];
     return ['I don’t have that detail in the public portfolio. Try “Which projects use SQL?”, “What did the workbook example change?” or ask for the résumé.',[]];
