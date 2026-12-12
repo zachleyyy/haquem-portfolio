@@ -136,6 +136,13 @@ export async function startCharacterJourney(hero,portrait,pointer,isRunning,crea
     needsLayout=true;
     if(frame===undefined)frame=requestAnimationFrame(draw);
   }
+  // Leave the poster in place until the renderer has painted its first frame.
+  try {draw(performance.now());}
+  catch(error){
+    scene.dispose();
+    canvas.remove();
+    throw error;
+  }
   document.body.classList.add('journey-active');
   const listeners=new AbortController();
   const options={signal:listeners.signal};
@@ -145,7 +152,6 @@ export async function startCharacterJourney(hero,portrait,pointer,isRunning,crea
   reducedMotion.addEventListener('change',queueDraw,options);
   const resize=new ResizeObserver(queueDraw);
   resize.observe(hero);resize.observe(about);resize.observe(layout);
-  queueDraw();
   return {
     refresh(){lastFrame=undefined;queueDraw();},
     stop(){

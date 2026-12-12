@@ -16,10 +16,14 @@
 }
 .profile-character {position:relative;margin:0;aspect-ratio:1;align-self:center}
 .profile-character img {
-  width:100%;height:100%;object-fit:contain;
+  width:100%;height:100%;object-fit:contain;visibility:hidden;
   mask-image:linear-gradient(#000 78%,transparent 100%);
 }
-.journey-active .profile-character img {visibility:hidden}
+@media (min-width:741px) {
+  /* The About section overlaps the hero. Show just one portrait while the canvas is unavailable. */
+  .past-opening .portrait-image {visibility:hidden}
+  .past-opening:not(.journey-active) .profile-character img {visibility:visible}
+}
 .journey-active .profile-copy {position:relative;z-index:2}
 .profile-copy h2 {max-width:15ch;font-size:clamp(42px,4.25vw,68px)}
 .profile-links {display:flex;gap:32px;margin-top:26px}

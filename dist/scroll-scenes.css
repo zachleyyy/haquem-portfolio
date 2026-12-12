@@ -64,6 +64,7 @@
     #000b calc(100% - var(--journey-blend,90px) * .58),transparent calc(100% - 2px));
   background:radial-gradient(ellipse 43% 35% at 53% 66%,rgb(154 81 228 / var(--desk-aura,0)),transparent);
 }
+body:not(.journey-active) .character-journey,.character-journey[hidden] {visibility:hidden}
 .journey-active .portrait-stage {isolation:auto}
 .journey-active .portrait-image,.journey-active .workshop-stage img,.journey-active .workshop-stage::before {visibility:hidden}
 .journey-active .name-block,.journey-active .practice,.journey-active #skills .section-title,
