@@ -31,7 +31,8 @@
     const s=q.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     if(/resume|\bcv\b/.test(s))return ['The public résumé covers Haquem’s roles, education and four selected technical projects.',[['Download résumé (PDF)','assets/Haquem-Amaney-Resume.pdf']]];
     if(/contact|linkedin|reach|hire/.test(s))return ['You can reach Haquem through LinkedIn.',[['LinkedIn profile','https://www.linkedin.com/in/haquemamaney/']]];
-    if(/\bmbot\b|technologist|credential/.test(s))return ['Haquem is registered as a Graduate Technologist with the Malaysia Board of Technologists (MBOT).',[['MBOT Graduate Technologist registration','https://www.mbot.org.my/registration/graduate-technologists']]];
+    if(/\bmbot\b|technologist|credential/.test(s))return ['Haquem is registered as a Graduate Technologist with the Malaysia Board of Technologists (MBOT), issued in December 2025.',[['MBOT Graduate Technologist registration','https://www.mbot.org.my/registration/graduate-technologists']]];
+    if(/education|studied|uitm|university|diploma|degree/.test(s))return ['Haquem completed a Bachelor of Information Systems (Hons.) Intelligent Systems Engineering at UiTM Shah Alam (Mar 2022 to Aug 2024) and a Diploma in Computer Science at UiTM Merbok (Jun 2019 to Feb 2022).',[['Education','index.html#education']]];
     const named=projects.filter(p=>p.tags.test(s));
     const tools=/tech|stack|built with|language|tools|framework/.test(s);
     if(named.length>1)return [named.map(p=>p.name+' uses '+p.stack+'. '+p.summary).join('\n\n'),named.map(p=>[p.name,p.caseStudy?p.slug+'.html':root+p.slug])];
@@ -40,7 +41,7 @@
       const matches=python?projects.slice(0,3):[projects[0],projects.find(p=>p.slug==='jom-cha-inventory-manager')];
       return [matches.map(p=>p.name+' — '+p.stack+'.').join('\n'),matches.map(p=>[p.name,root+p.slug])];
     }
-    if(!named.length && /experience|career|background|studied|education|who is|about haquem/.test(s))return ['Haquem studied Intelligent Systems Engineering at UiTM. He worked as a Data Engineer at Examedia Solutions and now builds workforce data pipelines and automates reporting at Coherent in Ipoh.',[['Experience','index.html#experience']]];
+    if(!named.length && /experience|career|background|who is|about haquem/.test(s))return ['Haquem studied Intelligent Systems Engineering at UiTM. He worked as a Data Engineer at Examedia Solutions and now builds workforce data pipelines and automates reporting at Coherent in Ipoh.',[['Experience','index.html#experience']]];
     const follow=/results?|tests?|verified|demo|example|sample|proof|output|how does|how it|code|repo|source|what does it|explain it|tell me more|which tools/.test(s);
     const p=named[0] || ((follow || tools) && current);
     if(p){

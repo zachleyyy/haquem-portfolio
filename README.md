@@ -2,7 +2,7 @@
 
 [Live portfolio](https://haquemamaney.vercel.app/)
 
-Serve `dist/` to preview the site. The public résumé download is revision 1.14. The project guide runs in the browser and uses the public examples and repository links in `dist/project-chat.js`. It keeps question history only while the page is open.
+Serve `dist/` to preview the site. The public résumé download is revision 1.15. The project guide runs in the browser and uses the public examples and repository links in `dist/project-chat.js`. It keeps question history only while the page is open.
 
 The studio character is a solid Three.js model. Its head pivots at the neck, while the eyes, lids, eyebrows and mouth animate independently. Mouse position controls the direction of the head turn. Idle expressions and gaze changes run on the same clock as the homepage titles and pause with the motion button.
 
