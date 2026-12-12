@@ -40,7 +40,7 @@
       const matches=python?projects.slice(0,3):[projects[0],projects.find(p=>p.slug==='jom-cha-inventory-manager')];
       return [matches.map(p=>p.name+' — '+p.stack+'.').join('\n'),matches.map(p=>[p.name,root+p.slug])];
     }
-    if(!named.length && /experience|career|background|studied|education|who is|about haquem/.test(s))return ['Haquem studied Intelligent Systems Engineering at UiTM. He worked as a Data Engineer at Examedia Solutions and now works as an HR Analyst at Coherent in Ipoh, focusing on analytics and process automation.',[['Experience','index.html#about']]];
+    if(!named.length && /experience|career|background|studied|education|who is|about haquem/.test(s))return ['Haquem studied Intelligent Systems Engineering at UiTM. He worked as a Data Engineer at Examedia Solutions and now builds workforce data pipelines and automates reporting at Coherent in Ipoh.',[['Experience','index.html#experience']]];
     const follow=/results?|tests?|verified|demo|example|sample|proof|output|how does|how it|code|repo|source|what does it|explain it|tell me more|which tools/.test(s);
     const p=named[0] || ((follow || tools) && current);
     if(p){
