@@ -31,7 +31,7 @@
     const s=q.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
     if(/resume|\bcv\b/.test(s))return ['The public résumé covers Haquem’s roles, education and four selected technical projects.',[['Download résumé (PDF)','assets/Haquem-Amaney-Resume.pdf']]];
     if(/contact|linkedin|reach|hire/.test(s))return ['You can reach Haquem through LinkedIn.',[['LinkedIn profile','https://www.linkedin.com/in/haquemamaney/']]];
-    if(/\bmbot\b|technologist|credential/.test(s))return ['Haquem is registered as a Graduate Technologist with the Malaysia Board of Technologists (MBOT), issued in December 2025.',[['MBOT Graduate Technologist registration','https://www.mbot.org.my/registration/graduate-technologists']]];
+    if(/\bmbot\b|technologist|credential/.test(s))return ['Haquem is registered as a Graduate Technologist with the Malaysia Board of Technologists (MBOT), issued in December 2025.',[['Verify in the MBOT register','https://www.mbot.org.my/search/mbot-register-directory?apptype=&fn=Haquem&idn=&regno=&fot=&hash=0a48879228bac2d23044fc7bc39bb91e0c3be2af3da84d4171ceed108b7c2b67']]];
     if(/education|studied|uitm|university|diploma|degree/.test(s))return ['Haquem completed a Bachelor of Information Systems (Hons.) Intelligent Systems Engineering at UiTM Shah Alam (Mar 2022 to Aug 2024) and a Diploma in Computer Science at UiTM Merbok (Jun 2019 to Feb 2022).',[['Education','index.html#education']]];
     const named=projects.filter(p=>p.tags.test(s));
     const tools=/tech|stack|built with|language|tools|framework/.test(s);
@@ -66,7 +66,16 @@
   function message(text,links=[],user=false){
     const msg=document.createElement('div');msg.className=user?'from-user':'from-guide';
     const body=document.createElement('p');body.textContent=text;msg.append(body);
-    for(const [title,href] of links){const a=document.createElement('a');a.href=href;a.textContent=title+' ↗';msg.append(a);}
+    for(const [title,href] of links){
+      const a=document.createElement('a');
+      a.href=href;
+      if (!href.startsWith('index.html#')) {
+        a.target='_blank';
+        a.rel='noopener';
+      }
+      a.textContent=title+' ↗';
+      msg.append(a);
+    }
     log.append(msg);scroll.scrollTop=scroll.scrollHeight;
   }
   message('What would you like to explore? I can explain a project, show its example output or find the code.');
